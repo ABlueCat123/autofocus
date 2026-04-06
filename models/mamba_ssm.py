@@ -1,0 +1,203 @@
+"""
+Mamba 选择性状态空间模块
+实现选择性SSM的核心计算，A/B/C矩阵由输入动态调制
+"""
+import math
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+
+class SelectiveSSM(nn.Module):
+    """
+    选择性状态空间模型 (Selective SSM)
+
+    核心思想: 传统SSM使用固定的(A, B, C)矩阵，而选择性SSM让这些矩阵
+    依赖于输入动态调制，从而实现内容感知的序列建模。
+
+    离散化递推:
+        h_t = Ā·h_{t-1} + B̄·x_t
+        y_t = C·h_t
+
+    其中:
+        Ā = exp(Δ·A)          # 离散化状态转移矩阵
+        B̄ = (Δ·A)^{-1}·(Ā - I)·Δ·B  ≈ Δ·B  (简化)
+        Δ = softplus(linear(x_t))    # 输入依赖的步长
+        B = linear(x_t)              # 输入依赖的输入矩阵
+        C = linear(x_t)              # 输入依赖的输出矩阵
+    """
+
+    def __init__(self, d_model: int, d_state: int = 16, d_conv: int = 4,
+                 expand: int = 2):
+        """
+        参数:
+            d_model: 输入/输出维度
+            d_state: SSM状态维度 N
+            d_conv: 局部卷积宽度
+            expand: 内部扩展因子
+        """
+        super().__init__()
+        self.d_model = d_model
+        self.d_state = d_state
+        self.d_conv = d_conv
+        self.d_inner = d_model * expand
+
+        # 输入投影: d_model -> 2*d_inner (分成x和gate两路)
+        self.in_proj = nn.Linear(d_model, 2 * self.d_inner, bias=False)
+
+        # 局部卷积（捕捉局部模式）
+        self.conv1d = nn.Conv1d(
+            self.d_inner, self.d_inner,
+            kernel_size=d_conv, padding=d_conv - 1,
+            groups=self.d_inner, bias=True
+        )
+
+        # SSM参数投影
+        # Δ (步长): d_inner -> d_inner
+        self.dt_proj = nn.Linear(self.d_inner, self.d_inner, bias=True)
+        # B (输入矩阵): d_inner -> d_state
+        self.B_proj = nn.Linear(self.d_inner, d_state, bias=False)
+        # C (输出矩阵): d_inner -> d_state
+        self.C_proj = nn.Linear(self.d_inner, d_state, bias=False)
+
+        # A矩阵初始化: 使用HiPPO初始化
+        # A = -exp(log_A)，确保负定（稳定性）
+        A = torch.arange(1, d_state + 1, dtype=torch.float32)
+        A = A.unsqueeze(0).expand(self.d_inner, -1)  # (d_inner, d_state)
+        self.log_A = nn.Parameter(torch.log(A))
+
+        # D (跳跃连接): 直连项
+        self.D = nn.Parameter(torch.ones(self.d_inner))
+
+        # 输出投影
+        self.out_proj = nn.Linear(self.d_inner, d_model, bias=False)
+
+        # 层归一化
+        self.norm = nn.LayerNorm(d_model)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """
+        前向传播
+
+        参数:
+            x: (B, L, d_model) 输入序列
+        返回:
+            y: (B, L, d_model) 输出序列
+        """
+        B, L, D = x.shape
+        residual = x
+        x = self.norm(x)
+
+        # 输入投影 + 分裂
+        xz = self.in_proj(x)  # (B, L, 2*d_inner)
+        x_inner, z = xz.chunk(2, dim=-1)  # 各 (B, L, d_inner)
+
+        # 局部卷积
+        x_conv = x_inner.transpose(1, 2)  # (B, d_inner, L)
+        x_conv = self.conv1d(x_conv)[:, :, :L]  # 因果卷积，截断padding
+        x_conv = x_conv.transpose(1, 2)  # (B, L, d_inner)
+        x_conv = F.silu(x_conv)
+
+        # SSM参数（输入依赖）
+        dt = F.softplus(self.dt_proj(x_conv))     # (B, L, d_inner) 步长
+        B_mat = self.B_proj(x_conv)                # (B, L, d_state)
+        C_mat = self.C_proj(x_conv)                # (B, L, d_state)
+        A = -torch.exp(self.log_A)                 # (d_inner, d_state) 负定
+
+        # SSM递推（逐步计算，确保因果性）
+        y = self._ssm_scan(x_conv, dt, A, B_mat, C_mat)  # (B, L, d_inner)
+
+        # 跳跃连接 + 门控
+        y = y + self.D.unsqueeze(0).unsqueeze(0) * x_conv
+        y = y * F.silu(z)  # 门控
+
+        # 输出投影 + 残差
+        y = self.out_proj(y) + residual
+        return y
+
+    def _ssm_scan(self, x, dt, A, B, C):
+        """
+        SSM递推扫描
+
+        参数:
+            x: (B, L, d_inner) 卷积后的输入
+            dt: (B, L, d_inner) 输入依赖的步长
+            A: (d_inner, d_state) 状态转移矩阵（负值）
+            B: (B, L, d_state) 输入矩阵
+            C: (B, L, d_state) 输出矩阵
+        返回:
+            y: (B, L, d_inner) SSM输出
+        """
+        batch_size, seq_len, d_inner = x.shape
+        d_state = A.shape[1]
+
+        # 初始化隐状态
+        h = torch.zeros(batch_size, d_inner, d_state, device=x.device)
+        outputs = []
+
+        for t in range(seq_len):
+            # 离散化: Ā = exp(Δ_t · A)
+            dt_t = dt[:, t, :].unsqueeze(-1)  # (B, d_inner, 1)
+            A_bar = torch.exp(dt_t * A.unsqueeze(0))  # (B, d_inner, d_state)
+
+            # 离散化输入矩阵: B̄ ≈ Δ_t · B_t
+            B_t = B[:, t, :].unsqueeze(1)  # (B, 1, d_state)
+            B_bar = dt_t * B_t  # (B, d_inner, d_state)
+
+            # 状态更新: h_t = Ā·h_{t-1} + B̄·x_t
+            x_t = x[:, t, :].unsqueeze(-1)  # (B, d_inner, 1)
+            h = A_bar * h + B_bar * x_t  # (B, d_inner, d_state)
+
+            # 输出: y_t = C_t · h_t
+            C_t = C[:, t, :].unsqueeze(1)  # (B, 1, d_state)
+            y_t = (h * C_t).sum(dim=-1)  # (B, d_inner)
+            outputs.append(y_t)
+
+        y = torch.stack(outputs, dim=1)  # (B, L, d_inner)
+        return y
+
+
+class MambaBlock(nn.Module):
+    """
+    单个Mamba块 = SelectiveSSM + 残差连接
+    """
+
+    def __init__(self, d_model: int, d_state: int = 16, d_conv: int = 4,
+                 expand: int = 2, dropout: float = 0.1):
+        super().__init__()
+        self.ssm = SelectiveSSM(d_model, d_state, d_conv, expand)
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.dropout(self.ssm(x))
+
+
+class MambaEncoder(nn.Module):
+    """
+    多层Mamba编码器
+
+    用于处理对焦历史序列：
+        输入: (B, L, d_model) 特征序列
+        输出: (B, L, d_model) 编码后序列
+    """
+
+    def __init__(self, d_model: int = 128, d_state: int = 16,
+                 d_conv: int = 4, expand: int = 2,
+                 num_layers: int = 2, dropout: float = 0.1):
+        super().__init__()
+        self.layers = nn.ModuleList([
+            MambaBlock(d_model, d_state, d_conv, expand, dropout)
+            for _ in range(num_layers)
+        ])
+        self.final_norm = nn.LayerNorm(d_model)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """
+        参数:
+            x: (B, L, d_model) 输入序列
+        返回:
+            y: (B, L, d_model) 编码后序列
+        """
+        for layer in self.layers:
+            x = layer(x)
+        return self.final_norm(x)

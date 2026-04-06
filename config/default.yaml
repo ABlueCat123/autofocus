@@ -1,0 +1,152 @@
+# ============================================================
+# 全局配置：PI-CL + Mamba RL 显微镜快速自动对焦
+# ============================================================
+
+# ---------- 物理参数 ----------
+optics:
+  wavelength: 0.55          # 光波长 (μm)
+  NA: 0.75                  # 数值孔径
+  n: 1.0                    # 折射率（空气）
+  pixel_size: 0.1           # 像素尺寸 (μm)
+  z_range: [-50, 50]        # Z轴范围 (μm)
+  z_step: 0.5               # Z轴步距 (μm)
+
+# ---------- 数据 ----------
+data:
+  image_size: 512           # 原始图像分辨率
+  patch_size: 224           # Patch裁剪尺寸
+  patches_per_image: 4      # 每张图像裁剪patch数
+  num_synthetic: 200        # 合成Z-stack数量
+  z_levels: 201             # 每个stack的Z层数
+  train_ratio: 0.8          # 训练集比例
+  num_workers: 4            # DataLoader工作进程数
+
+# ---------- PI-CL 预训练 ----------
+picl:
+  # 编码器
+  backbone: "resnet18"       # 骨干网络: resnet18 / efficientnet_b0
+  feature_dim: 512           # 骨干输出维度
+  proj_dims: [512, 256, 128] # 投影头各层维度
+
+  # 对比损失
+  temperature: 0.07          # InfoNCE温度系数 τ
+  delta_z_pos: 2.0           # 正样本对最大Δz (μm)
+  delta_z_neg_min: 5.0       # 负样本对最小Δz (μm)
+
+  # 物理损失
+  alpha1: 1.0                # L_contrast 权重
+  alpha2: 0.3                # L_OTF 权重（辅助软引导）
+  alpha3: 0.5                # L_order 权重
+  mono_margin: 0.1           # 单调性损失margin
+  order_margin: 0.2          # 有序triplet损失margin
+
+  # 残差网络 g_φ
+  residual_hidden: 64        # 残差网络隐层维度
+
+  # 训练
+  epochs: 200
+  batch_size: 64
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  warmup_epochs: 10
+  min_lr: 1.0e-6
+
+# ---------- RL 训练 ----------
+rl:
+  # 动作空间 (μm)
+  actions: [-50, -20, -10, -5, 0, 5, 10, 20, 50]
+
+  # 奖励函数
+  reward:
+    w_feature: 1.0           # r_feature 权重
+    w_step: -0.1             # r_step（每步惩罚）
+    w_stop: 10.0             # r_stop 成功停止奖励
+    w_boundary: -5.0         # r_boundary 越界惩罚
+    focus_threshold: 2.0     # 判定对焦成功阈值 (μm)
+
+  # Mamba SSM
+  mamba:
+    d_model: 128             # 模型维度
+    d_state: 16              # SSM状态维度
+    d_conv: 4                # 局部卷积宽度
+    expand: 2                # 内部扩展因子
+    num_layers: 2            # Mamba层数
+
+  # DQN
+  gamma: 0.99                # 折扣因子
+  lr: 5.0e-4
+  batch_size: 32
+  buffer_size: 100000        # 经验回放容量
+  seq_len: 20                # 序列片段长度
+  target_update_freq: 500    # 目标网络更新频率（步）
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay: 5000        # ε线性衰减步数
+  max_episodes: 10000
+  max_steps_per_episode: 30  # 每episode最大步数
+
+  # 课程学习
+  curriculum:
+    stage1_episodes: 2000    # 阶段1：±10μm 简单范围
+    stage2_episodes: 4000    # 阶段2：±30μm 中等范围
+    stage3_episodes: 10000   # 阶段3：±50μm 完整范围
+    stage1_range: [-10, 10]
+    stage2_range: [-30, 30]
+    stage3_range: [-50, 50]
+
+# ---------- 评估 ----------
+eval:
+  num_episodes: 500          # 评估episode数
+  success_threshold: 2.0     # 成功阈值 (μm)
+  precision_threshold: 1.0   # 精确阈值 (μm)
+
+# ---------- 路径 ----------
+paths:
+  synthetic_dir: "data/synthetic"
+  real_data_dir: "data/real"
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+  figure_dir: "figures"
+
+# ---------- 设备 ----------
+device: "cuda"               # cuda / cpu
+seed: 42
+
+# ---------- 双层对焦（不平表面）----------
+dual_focus:
+  enabled: true
+
+  # SSV计算参数
+  ssv:
+    grid_size: 4              # 网格划分数（4×4=16区域）
+    metric: "brenner"         # 局部清晰度指标
+    min_brightness: 0.05      # 最低亮度阈值（过滤空白区域）
+    flat_threshold: 0.01      # SSV低于此值判定为平坦表面
+
+  # 不平表面合成数据
+  synthetic:
+    ratio_uneven: 0.5         # 不平表面样本比例
+    max_height: 15.0          # 最大高度起伏 (μm)
+    min_height: 3.0           # 最小高度起伏 (μm)
+    num_bumps_range: [3, 8]   # 凸起数量范围
+    block_size: 64            # 分块PSF卷积的块大小（像素）
+
+  # 均匀性头
+  uniformity:
+    hidden_dim: 128
+    lr: 1.0e-3
+    epochs: 20
+    batch_size: 64
+
+  # Phase 2 奖励权重（找Z_top）
+  reward_phase2:
+    w_ssv: 2.0                # SSV变化奖励权重
+    w_direction: 0.3          # 向上移动奖励
+    w_step: -0.1              # 步数惩罚
+    w_stop_top: 8.0           # 成功停止奖励
+    top_threshold: 3.0        # Z_top成功阈值 (μm)
+
+  # 灌注参数
+  injection:
+    depth_below_flat: 20.0    # 灌注深度 = Z_flat - 此值 (μm)
+    safety_margin: 5.0        # 安全余量 (μm)
