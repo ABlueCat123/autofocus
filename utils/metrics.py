@@ -298,8 +298,11 @@ def find_dual_focus_planes(images: np.ndarray, z_positions: np.ndarray,
     """
     n_z = len(z_positions)
 
+    from scipy.ndimage import gaussian_filter
     # 计算全局清晰度和SSV曲线
-    global_sharpness = np.array([brenner_gradient(images[i])
+    # 在计算全局清晰度寻找Z_flat时引入高斯滤波（sigma=2.0），消除明场/相差非均匀噪点的“伪高频”
+    # 使真正的细胞大片贴壁区（低中频轮廓）能从背景中稳定胜出
+    global_sharpness = np.array([brenner_gradient(gaussian_filter(images[i], sigma=2.0))
                                   for i in range(n_z)])
     ssv_curve = np.array([sharpness_spatial_variance(images[i], grid_size)
                            for i in range(n_z)])
