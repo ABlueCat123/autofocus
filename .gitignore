@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Model Checkpoints and Weights
+*.pth
+*.pt
+*checkpoint*
+checkpoints/
+
+# Data and Artifacts
+*.npz
+*.npy
+data/
+runs/
+logs/
+tb_logs/
+
+# IDE and System Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.gemini/
+
+# Temporary and Output Files
+*.txt
+*.png
+figures/
+get_focus.py
+inspect_mc.py
+get_dual.py
+predict_raw.py
