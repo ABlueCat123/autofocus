@@ -38,22 +38,22 @@ from utils.metrics import (brenner_gradient, laplacian_variance,
 def parse_filename(filename: str) -> dict:
     """
     从文件名解析 idx 和 z 位置
-    格式: mc_idx0_z-5315.709961.png 或 mc2_idx10_z-5556.950195.png
+    格式: scan_000000_x12558.5_y-6953.3_z-6847.8.png
     """
     stem = Path(filename).stem
-    
-    # 提取 idx
-    idx_match = re.search(r'idx(\d+)', stem)
+
+    # 提取 scan 编号作为 idx
+    idx_match = re.search(r'scan_(\d+)', stem)
     if idx_match is None:
         return None
     idx = int(idx_match.group(1))
-    
+
     # 提取 z 位置 (支持负数和小数)
     z_match = re.search(r'z(-?\d+\.?\d*)', stem)
     if z_match is None:
         return None
     z = float(z_match.group(1))
-    
+
     return {'idx': idx, 'z': z, 'filename': filename}
 
 
@@ -294,8 +294,8 @@ def plot_diagnostics(all_processed: list, output_dir: str):
 def main():
     """主函数：预处理所有真实数据"""
     # 配置路径
-    base_dir = Path(__file__).parent.parent  # 科研目录
-    data_folders = ['mc', 'mc2', 'mc3', 'mc4']  # mc5与mc相同，跳过
+    base_dir = Path(__file__).parent.parent / 'data'  # 科研/data 目录
+    data_folders = [f'mc{i}' for i in range(300)]  # mc0~mc299
     output_dir = Path(__file__).parent / 'data' / 'real'
     figure_dir = Path(__file__).parent / 'figures'
 

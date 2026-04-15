@@ -13,7 +13,6 @@ from pathlib import Path
 from torch.utils.tensorboard import SummaryWriter
 
 from models.encoder import PICLEncoder
-from models.residual_net import ResidualNet
 from envs.autofocus_env import AutoFocusEnv
 from agents.dqn_agent import DQNAgent
 from agents.curriculum import CurriculumScheduler

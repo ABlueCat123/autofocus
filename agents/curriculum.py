@@ -1,7 +1,9 @@
 """
 课程学习调度器
 三阶段课程: 简单→中等→困难，逐步扩大初始离焦范围
+支持平滑过渡：阶段切换时线性混合新旧难度的采样概率
 """
+import numpy as np
 
 
 class CurriculumScheduler:
@@ -12,7 +14,9 @@ class CurriculumScheduler:
     阶段2 (Medium):  初始z范围 ±30μm
     阶段3 (Hard):    初始z范围 ±50μm（完整范围）
 
-    根据当前episode自动切换阶段，并支持基于性能的提前晋级
+    平滑过渡机制:
+        在阶段边界处，使用线性混合窗口（默认前后各200 episodes）。
+        过渡期内，以线性变化的概率在新旧阶段范围之间随机选择。
     """
 
     def __init__(self, stage1_episodes: int = 2000,
@@ -21,7 +25,8 @@ class CurriculumScheduler:
                  stage1_range: tuple = (-10, 10),
                  stage2_range: tuple = (-30, 30),
                  stage3_range: tuple = (-50, 50),
-                 promotion_threshold: float = 0.8):
+                 promotion_threshold: float = 0.8,
+                 transition_window: int = 200):
         """
         参数:
             stage1_episodes: 阶段1结束的episode数
@@ -29,6 +34,7 @@ class CurriculumScheduler:
             stage3_episodes: 阶段3结束的episode数（总训练量）
             stage*_range: 各阶段的初始z范围 (μm)
             promotion_threshold: 性能晋级阈值（成功率）
+            transition_window: 平滑过渡窗口大小（每侧episodes数）
         """
         self.stages = [
             {'name': 'Easy', 'end_episode': stage1_episodes,
@@ -39,27 +45,48 @@ class CurriculumScheduler:
              'range': stage3_range},
         ]
         self.promotion_threshold = promotion_threshold
+        self.transition_window = transition_window
         self.current_stage = 0
         self.recent_successes = []  # 最近100个episode的成功记录
+        self.rng = np.random.default_rng()
 
     def get_current_range(self, episode: int) -> tuple:
         """
-        获取当前episode应使用的z范围
+        获取当前episode应使用的z范围（含平滑过渡）
+
+        在阶段切换边界的过渡窗口内，以线性概率混合相邻阶段的范围。
 
         参数:
             episode: 当前episode序号
         返回:
             (z_min, z_max) 范围 (μm)
         """
-        # 根据episode数判断阶段
+        # 确定主阶段
+        main_stage = len(self.stages) - 1
         for i, stage in enumerate(self.stages):
             if episode < stage['end_episode']:
-                self.current_stage = i
-                return tuple(stage['range'])
+                main_stage = i
+                break
 
-        # 超过所有阶段，使用最后一个
-        self.current_stage = len(self.stages) - 1
-        return tuple(self.stages[-1]['range'])
+        self.current_stage = main_stage
+        main_range = tuple(self.stages[main_stage]['range'])
+
+        # 检查是否在过渡窗口内
+        if main_stage > 0:
+            prev_boundary = self.stages[main_stage - 1]['end_episode']
+            if episode < prev_boundary + self.transition_window:
+                # 距离前一个阶段边界不远，做平滑过渡
+                prev_range = tuple(self.stages[main_stage - 1]['range'])
+                # 过渡进度 0→1（0=全用旧范围，1=全用新范围）
+                progress = (episode - prev_boundary) / max(self.transition_window, 1)
+                progress = np.clip(progress, 0.0, 1.0)
+
+                if self.rng.random() < progress:
+                    return main_range
+                else:
+                    return prev_range
+
+        return main_range
 
     def get_stage_name(self) -> str:
         """获取当前阶段名称"""

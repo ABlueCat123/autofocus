@@ -242,6 +242,9 @@ class AutoFocusEnv(_BaseEnv):
             reward += self.rw['w_boundary']
             new_z = np.clip(new_z, self.z_min, self.z_max)
             terminated = True
+            # 越界时也计算特征（保持obs与reward一致）
+            feat = self._get_feature(new_z)
+            self.prev_feat_dist = self._feature_distance(feat)
         else:
             # r_feature: 特征距离改善
             feat = self._get_feature(new_z)
@@ -252,8 +255,18 @@ class AutoFocusEnv(_BaseEnv):
                 r_feature = 0
             reward += self.rw['w_feature'] * r_feature
 
-            # r_step: 时间惩罚
-            reward += self.rw['w_step']
+            # r_step: 对数递增时间惩罚（前几步轻，后续步骤递增）
+            step_penalty = self.rw['w_step'] * np.log(self.current_step + 1) / np.log(self.max_steps + 1)
+            reward += step_penalty
+
+            # r_boundary: 双向边界奖励（接近焦面/远离焦面）
+            epsilon_near = self.rw.get('epsilon_near', self.focus_threshold)
+            epsilon_far = self.rw.get('epsilon_far', 40.0)
+            delta_boundary = self.rw.get('delta_boundary', 1.0)
+            if curr_feat_dist < epsilon_near:
+                reward += delta_boundary   # 非常接近焦面
+            elif curr_feat_dist > epsilon_far:
+                reward -= delta_boundary   # 非常远离焦面
 
             # r_stop: 停止动作奖励/惩罚
             if action == self.stop_action:

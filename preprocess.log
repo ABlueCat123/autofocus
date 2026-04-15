@@ -1,0 +1,1356 @@
+============================================================
+真实显微镜Z-Stack数据预处理
+============================================================
+
+处理 mc0...
+  mc0: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 3427.6404, Brenner最小值: 2672.4563
+    SSV最大值: 0.026746
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0000.npz
+
+处理 mc1...
+  mc1: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 2480.6357, Brenner最小值: 1685.4357
+    SSV最大值: 0.108923
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0001.npz
+
+处理 mc2...
+  mc2: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 2345.5818, Brenner最小值: 478.2415
+    SSV最大值: 0.056083
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0002.npz
+
+处理 mc3...
+  mc3: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=37, Z=-7587.80 (绝对值)
+    Brenner最大值: 5837.4771, Brenner最小值: 2093.5125
+    SSV最大值: 0.029388
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0003.npz
+
+处理 mc4...
+  mc4: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 9884.8887, Brenner最小值: 3076.2034
+    SSV最大值: 0.014107
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0004.npz
+
+处理 mc5...
+  mc5: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8730.5928, Brenner最小值: 6256.7314
+    SSV最大值: 0.007069
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0005.npz
+
+处理 mc6...
+  mc6: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=5, Z=-6947.80 (绝对值)
+    Brenner最大值: 7400.4229, Brenner最小值: 4918.1670
+    SSV最大值: 0.011441
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0006.npz
+
+处理 mc7...
+  mc7: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 7538.9233, Brenner最小值: 3915.5732
+    SSV最大值: 0.028261
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0007.npz
+
+处理 mc8...
+  mc8: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 3185.7007, Brenner最小值: 271.3769
+    SSV最大值: 0.045109
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0008.npz
+
+处理 mc9...
+  mc9: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 2386.9343, Brenner最小值: 1036.8287
+    SSV最大值: 0.119297
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0009.npz
+
+处理 mc10...
+  mc10: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=33, Z=-7507.80 (绝对值)
+    Brenner最大值: 4807.2446, Brenner最小值: 3348.0022
+    SSV最大值: 0.026547
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0010.npz
+
+处理 mc11...
+  mc11: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=13, Z=-7107.80 (绝对值)
+    Brenner最大值: 4793.0991, Brenner最小值: 3329.9749
+    SSV最大值: 0.007145
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0011.npz
+
+处理 mc12...
+  mc12: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=7, Z=-6987.80 (绝对值)
+    Brenner最大值: 4790.9209, Brenner最小值: 4130.5342
+    SSV最大值: 0.005896
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0012.npz
+
+处理 mc13...
+  mc13: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5208.3115, Brenner最小值: 4504.0562
+    SSV最大值: 0.005547
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0013.npz
+
+处理 mc14...
+  mc14: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 4581.1040, Brenner最小值: 936.6163
+    SSV最大值: 0.030437
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0014.npz
+
+处理 mc15...
+  mc15: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 4176.3896, Brenner最小值: 748.2296
+    SSV最大值: 0.100897
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0015.npz
+
+处理 mc16...
+  mc16: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5657.2373, Brenner最小值: 2632.1177
+    SSV最大值: 0.005548
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0016.npz
+
+处理 mc17...
+  mc17: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=10, Z=-7047.80 (绝对值)
+    Brenner最大值: 4789.4707, Brenner最小值: 3271.9407
+    SSV最大值: 0.005000
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0017.npz
+
+处理 mc18...
+  mc18: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5454.5552, Brenner最小值: 4640.1914
+    SSV最大值: 0.005951
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0018.npz
+
+处理 mc19...
+  mc19: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5770.5830, Brenner最小值: 4551.2505
+    SSV最大值: 0.005237
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0019.npz
+
+处理 mc20...
+  mc20: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=3, Z=-6907.80 (绝对值)
+    Brenner最大值: 4853.7910, Brenner最小值: 4609.2339
+    SSV最大值: 0.005057
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0020.npz
+
+处理 mc21...
+  mc21: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5522.4448, Brenner最小值: 4608.3960
+    SSV最大值: 0.006553
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0021.npz
+
+处理 mc22...
+  mc22: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=13, Z=-7107.80 (绝对值)
+    Brenner最大值: 4795.1577, Brenner最小值: 3335.2695
+    SSV最大值: 0.006537
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0022.npz
+
+处理 mc23...
+  mc23: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 4832.5898, Brenner最小值: 4142.0254
+    SSV最大值: 0.004904
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0023.npz
+
+处理 mc24...
+  mc24: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 4836.5518, Brenner最小值: 3260.3877
+    SSV最大值: 0.006968
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0024.npz
+
+处理 mc25...
+  mc25: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=6, Z=-6967.80 (绝对值)
+    Brenner最大值: 4783.2666, Brenner最小值: 3998.1245
+    SSV最大值: 0.007317
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0025.npz
+
+处理 mc26...
+  mc26: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=5, Z=-6947.80 (绝对值)
+    Brenner最大值: 4840.8892, Brenner最小值: 3288.9946
+    SSV最大值: 0.004981
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0026.npz
+
+处理 mc27...
+  mc27: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=17, Z=-7187.80 (绝对值)
+    Brenner最大值: 4840.2905, Brenner最小值: 3280.9380
+    SSV最大值: 0.004968
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0027.npz
+
+处理 mc28...
+  mc28: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 4824.6455, Brenner最小值: 3266.3408
+    SSV最大值: 0.005811
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0028.npz
+
+处理 mc29...
+  mc29: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=12, Z=-7087.80 (绝对值)
+    Brenner最大值: 4833.9883, Brenner最小值: 4040.8472
+    SSV最大值: 0.005723
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0029.npz
+
+处理 mc30...
+  mc30: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5932.8301, Brenner最小值: 4555.6694
+    SSV最大值: 0.006651
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0030.npz
+
+处理 mc31...
+  mc31: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 4907.6182, Brenner最小值: 4656.4268
+    SSV最大值: 0.005505
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0031.npz
+
+处理 mc32...
+  mc32: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=12, Z=-7087.80 (绝对值)
+    Brenner最大值: 4831.9839, Brenner最小值: 3289.1729
+    SSV最大值: 0.005217
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0032.npz
+
+处理 mc33...
+  mc33: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=3, Z=-6907.80 (绝对值)
+    Brenner最大值: 4805.2197, Brenner最小值: 3218.2466
+    SSV最大值: 0.008028
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0033.npz
+
+处理 mc34...
+  mc34: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=5, Z=-6947.80 (绝对值)
+    Brenner最大值: 4797.6294, Brenner最小值: 3279.2048
+    SSV最大值: 0.006712
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0034.npz
+
+处理 mc35...
+  mc35: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=6, Z=-6967.80 (绝对值)
+    Brenner最大值: 4801.1313, Brenner最小值: 4044.5376
+    SSV最大值: 0.005043
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0035.npz
+
+处理 mc36...
+  mc36: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 4921.0508, Brenner最小值: 4611.5449
+    SSV最大值: 0.005423
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0036.npz
+
+处理 mc37...
+  mc37: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=3, Z=-6907.80 (绝对值)
+    Brenner最大值: 4790.6782, Brenner最小值: 3278.7402
+    SSV最大值: 0.006669
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0037.npz
+
+处理 mc38...
+  mc38: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=3, Z=-6907.80 (绝对值)
+    Brenner最大值: 4800.4272, Brenner最小值: 4034.9358
+    SSV最大值: 0.005345
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0038.npz
+
+处理 mc39...
+  mc39: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=37, Z=-7587.80 (绝对值)
+    Brenner最大值: 4959.9043, Brenner最小值: 3292.0674
+    SSV最大值: 0.006518
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0039.npz
+
+处理 mc40...
+  mc40: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 3589.5364, Brenner最小值: 812.8595
+    SSV最大值: 0.055071
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0040.npz
+
+处理 mc41...
+  mc41: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 4482.5698, Brenner最小值: 701.6958
+    SSV最大值: 0.113550
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0041.npz
+
+处理 mc42...
+  mc42: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=0, Z=-6847.80 (绝对值)
+    Brenner最大值: 4746.6538, Brenner最小值: 2888.7930
+    SSV最大值: 0.004323
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0042.npz
+
+处理 mc43...
+  mc43: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5286.5317, Brenner最小值: 4603.9331
+    SSV最大值: 0.006131
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0043.npz
+
+处理 mc44...
+  mc44: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 4869.9609, Brenner最小值: 4122.0215
+    SSV最大值: 0.009644
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0044.npz
+
+处理 mc45...
+  mc45: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 3358.7410, Brenner最小值: 1903.4949
+    SSV最大值: 0.035125
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0045.npz
+
+处理 mc46...
+  mc46: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 1156.1993, Brenner最小值: 687.9724
+    SSV最大值: 0.148379
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0046.npz
+
+处理 mc47...
+  mc47: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=39, Z=-7627.80 (绝对值)
+    Brenner最大值: 4930.9194, Brenner最小值: 1781.4792
+    SSV最大值: 0.030119
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0047.npz
+
+处理 mc48...
+  mc48: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 7836.6216, Brenner最小值: 6096.4854
+    SSV最大值: 0.011699
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0048.npz
+
+处理 mc49...
+  mc49: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8506.8506, Brenner最小值: 6199.6738
+    SSV最大值: 0.011829
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0049.npz
+
+处理 mc50...
+  mc50: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 9293.7119, Brenner最小值: 6368.4976
+    SSV最大值: 0.005988
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0050.npz
+
+处理 mc51...
+  mc51: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 7880.2378, Brenner最小值: 5982.2783
+    SSV最大值: 0.016757
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0051.npz
+
+处理 mc52...
+  mc52: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 9612.9219, Brenner最小值: 4272.2710
+    SSV最大值: 0.019713
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0052.npz
+
+处理 mc53...
+  mc53: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 9465.3232, Brenner最小值: 2756.4397
+    SSV最大值: 0.017291
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0053.npz
+
+处理 mc54...
+  mc54: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 3412.7273, Brenner最小值: 514.2857
+    SSV最大值: 0.038562
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0054.npz
+
+处理 mc55...
+  mc55: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 2327.2437, Brenner最小值: 848.6374
+    SSV最大值: 0.111563
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0055.npz
+
+处理 mc56...
+  mc56: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=38, Z=-7607.80 (绝对值)
+    Brenner最大值: 5451.5391, Brenner最小值: 2082.2371
+    SSV最大值: 0.026519
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0056.npz
+
+处理 mc57...
+  mc57: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 9587.1348, Brenner最小值: 3218.1978
+    SSV最大值: 0.011149
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0057.npz
+
+处理 mc58...
+  mc58: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 9496.8418, Brenner最小值: 5155.3286
+    SSV最大值: 0.024687
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0058.npz
+
+处理 mc59...
+  mc59: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 9016.0518, Brenner最小值: 6225.6182
+    SSV最大值: 0.009887
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0059.npz
+
+处理 mc60...
+  mc60: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8632.4238, Brenner最小值: 6676.2476
+    SSV最大值: 0.006176
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0060.npz
+
+处理 mc61...
+  mc61: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8845.6201, Brenner最小值: 6675.4429
+    SSV最大值: 0.004797
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0061.npz
+
+处理 mc62...
+  mc62: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8119.3135, Brenner最小值: 6491.5625
+    SSV最大值: 0.005601
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0062.npz
+
+处理 mc63...
+  mc63: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8260.1406, Brenner最小值: 6120.0122
+    SSV最大值: 0.022478
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0063.npz
+
+处理 mc64...
+  mc64: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 7872.4502, Brenner最小值: 4120.6592
+    SSV最大值: 0.034702
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0064.npz
+
+处理 mc65...
+  mc65: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 2131.0234, Brenner最小值: 213.9422
+    SSV最大值: 0.054326
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0065.npz
+
+处理 mc66...
+  mc66: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 1852.4052, Brenner最小值: 1033.1414
+    SSV最大值: 0.117755
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0066.npz
+
+处理 mc67...
+  mc67: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=39, Z=-7627.80 (绝对值)
+    Brenner最大值: 4111.3408, Brenner最小值: 2768.2351
+    SSV最大值: 0.040879
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0067.npz
+
+处理 mc68...
+  mc68: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=31, Z=-7467.80 (绝对值)
+    Brenner最大值: 4678.3472, Brenner最小值: 3335.2576
+    SSV最大值: 0.010042
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0068.npz
+
+处理 mc69...
+  mc69: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=26, Z=-7367.80 (绝对值)
+    Brenner最大值: 4580.4214, Brenner最小值: 2159.5723
+    SSV最大值: 0.012149
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0069.npz
+
+处理 mc70...
+  mc70: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 4430.3379, Brenner最小值: 692.3252
+    SSV最大值: 0.121839
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0070.npz
+
+处理 mc71...
+  mc71: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 3241.6621, Brenner最小值: 771.0853
+    SSV最大值: 0.052687
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0071.npz
+
+处理 mc72...
+  mc72: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=39, Z=-7627.80 (绝对值)
+    Brenner最大值: 4819.5166, Brenner最小值: 3358.8997
+    SSV最大值: 0.007593
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0072.npz
+
+处理 mc73...
+  mc73: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 6021.6870, Brenner最小值: 4533.5913
+    SSV最大值: 0.005488
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0073.npz
+
+处理 mc74...
+  mc74: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=4, Z=-6927.80 (绝对值)
+    Brenner最大值: 4801.2275, Brenner最小值: 3454.1062
+    SSV最大值: 0.006271
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0074.npz
+
+处理 mc75...
+  mc75: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=3, Z=-6907.80 (绝对值)
+    Brenner最大值: 4803.7334, Brenner最小值: 3330.6987
+    SSV最大值: 0.005901
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0075.npz
+
+处理 mc76...
+  mc76: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=28, Z=-7407.80 (绝对值)
+    Brenner最大值: 4803.2769, Brenner最小值: 3381.2651
+    SSV最大值: 0.005060
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0076.npz
+
+处理 mc77...
+  mc77: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5469.4233, Brenner最小值: 4581.7705
+    SSV最大值: 0.005657
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0077.npz
+
+处理 mc78...
+  mc78: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5525.5352, Brenner最小值: 4606.9590
+    SSV最大值: 0.005731
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0078.npz
+
+处理 mc79...
+  mc79: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=6, Z=-6967.80 (绝对值)
+    Brenner最大值: 4796.0806, Brenner最小值: 3271.1248
+    SSV最大值: 0.004128
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0079.npz
+
+处理 mc80...
+  mc80: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=3, Z=-6907.80 (绝对值)
+    Brenner最大值: 4848.7358, Brenner最小值: 3484.0142
+    SSV最大值: 0.005819
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0080.npz
+
+处理 mc81...
+  mc81: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5654.6958, Brenner最小值: 4632.9927
+    SSV最大值: 0.005202
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0081.npz
+
+处理 mc82...
+  mc82: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5808.6558, Brenner最小值: 4546.3936
+    SSV最大值: 0.006846
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0082.npz
+
+处理 mc83...
+  mc83: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=11, Z=-7067.80 (绝对值)
+    Brenner最大值: 4824.0552, Brenner最小值: 3278.0056
+    SSV最大值: 0.004998
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0083.npz
+
+处理 mc84...
+  mc84: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=10, Z=-7047.80 (绝对值)
+    Brenner最大值: 4774.9258, Brenner最小值: 3221.7087
+    SSV最大值: 0.006782
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0084.npz
+
+处理 mc85...
+  mc85: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=8, Z=-7007.80 (绝对值)
+    Brenner最大值: 4759.9937, Brenner最小值: 3929.7441
+    SSV最大值: 0.006685
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0085.npz
+
+处理 mc86...
+  mc86: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=8, Z=-7007.80 (绝对值)
+    Brenner最大值: 4829.9458, Brenner最小值: 3740.2827
+    SSV最大值: 0.004061
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0086.npz
+
+处理 mc87...
+  mc87: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5254.1128, Brenner最小值: 4594.8706
+    SSV最大值: 0.004724
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0087.npz
+
+处理 mc88...
+  mc88: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5403.2979, Brenner最小值: 4586.1021
+    SSV最大值: 0.006019
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0088.npz
+
+处理 mc89...
+  mc89: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5774.9136, Brenner最小值: 4601.0962
+    SSV最大值: 0.005388
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0089.npz
+
+处理 mc90...
+  mc90: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=18, Z=-7207.80 (绝对值)
+    Brenner最大值: 4807.9180, Brenner最小值: 3267.5054
+    SSV最大值: 0.005603
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0090.npz
+
+处理 mc91...
+  mc91: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5604.8906, Brenner最小值: 4635.6089
+    SSV最大值: 0.005284
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0091.npz
+
+处理 mc92...
+  mc92: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=9, Z=-7027.80 (绝对值)
+    Brenner最大值: 4796.3384, Brenner最小值: 3326.8733
+    SSV最大值: 0.003598
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0092.npz
+
+处理 mc93...
+  mc93: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5809.3384, Brenner最小值: 4623.3154
+    SSV最大值: 0.005810
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0093.npz
+
+处理 mc94...
+  mc94: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=7, Z=-6987.80 (绝对值)
+    Brenner最大值: 4806.8521, Brenner最小值: 4246.1851
+    SSV最大值: 0.005855
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0094.npz
+
+处理 mc95...
+  mc95: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=8, Z=-7007.80 (绝对值)
+    Brenner最大值: 4791.3042, Brenner最小值: 3232.8577
+    SSV最大值: 0.005679
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0095.npz
+
+处理 mc96...
+  mc96: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=7, Z=-6987.80 (绝对值)
+    Brenner最大值: 3824.4663, Brenner最小值: 2141.0884
+    SSV最大值: 0.008892
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0096.npz
+
+处理 mc97...
+  mc97: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 3358.4900, Brenner最小值: 813.4355
+    SSV最大值: 0.102508
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0097.npz
+
+处理 mc98...
+  mc98: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=13, Z=-7107.80 (绝对值)
+    Brenner最大值: 4037.4290, Brenner最小值: 1388.5054
+    SSV最大值: 0.091392
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0098.npz
+
+处理 mc99...
+  mc99: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=0, Z=-6847.80 (绝对值)
+    Brenner最大值: 3511.5308, Brenner最小值: 2553.8494
+    SSV最大值: 0.021967
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0099.npz
+
+处理 mc100...
+  mc100: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 2495.4973, Brenner最小值: 1732.6411
+    SSV最大值: 0.044814
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0100.npz
+
+处理 mc101...
+  mc101: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 2484.6819, Brenner最小值: 808.7392
+    SSV最大值: 0.133503
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0101.npz
+
+处理 mc102...
+  mc102: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 4825.2510, Brenner最小值: 1595.6016
+    SSV最大值: 0.031403
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0102.npz
+
+处理 mc103...
+  mc103: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=5, Z=-6947.80 (绝对值)
+    Brenner最大值: 8002.4058, Brenner最小值: 6015.5137
+    SSV最大值: 0.014056
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0103.npz
+
+处理 mc104...
+  mc104: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8268.1338, Brenner最小值: 6559.7065
+    SSV最大值: 0.021892
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0104.npz
+
+处理 mc105...
+  mc105: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8835.8027, Brenner最小值: 6914.6328
+    SSV最大值: 0.005776
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0105.npz
+
+处理 mc106...
+  mc106: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8130.4175, Brenner最小值: 6603.8013
+    SSV最大值: 0.003999
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0106.npz
+
+处理 mc107...
+  mc107: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=7, Z=-6987.80 (绝对值)
+    Brenner最大值: 7422.3940, Brenner最小值: 6044.3530
+    SSV最大值: 0.004952
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0107.npz
+
+处理 mc108...
+  mc108: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 7563.3774, Brenner最小值: 5973.4854
+    SSV最大值: 0.007523
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0108.npz
+
+处理 mc109...
+  mc109: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 9273.0117, Brenner最小值: 5933.4893
+    SSV最大值: 0.012153
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0109.npz
+
+处理 mc110...
+  mc110: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 10005.8916, Brenner最小值: 6008.1094
+    SSV最大值: 0.010848
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0110.npz
+
+处理 mc111...
+  mc111: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 9862.5225, Brenner最小值: 4218.0342
+    SSV最大值: 0.026457
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0111.npz
+
+处理 mc112...
+  mc112: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8680.5166, Brenner最小值: 5907.1079
+    SSV最大值: 0.008985
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0112.npz
+
+处理 mc113...
+  mc113: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8080.7349, Brenner最小值: 5992.1328
+    SSV最大值: 0.003275
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0113.npz
+
+处理 mc114...
+  mc114: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 7431.3306, Brenner最小值: 5778.5474
+    SSV最大值: 0.007118
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0114.npz
+
+处理 mc115...
+  mc115: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8424.6309, Brenner最小值: 5981.7432
+    SSV最大值: 0.007252
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0115.npz
+
+处理 mc116...
+  mc116: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8077.0708, Brenner最小值: 6161.5537
+    SSV最大值: 0.004921
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0116.npz
+
+处理 mc117...
+  mc117: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=39, Z=-7627.80 (绝对值)
+    Brenner最大值: 7989.3447, Brenner最小值: 6466.6528
+    SSV最大值: 0.002743
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0117.npz
+
+处理 mc118...
+  mc118: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=3, Z=-6907.80 (绝对值)
+    Brenner最大值: 7885.7822, Brenner最小值: 6160.6270
+    SSV最大值: 0.005004
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0118.npz
+
+处理 mc119...
+  mc119: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=12, Z=-7087.80 (绝对值)
+    Brenner最大值: 8037.1343, Brenner最小值: 6706.2188
+    SSV最大值: 0.005006
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0119.npz
+
+处理 mc120...
+  mc120: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8210.4512, Brenner最小值: 6653.1626
+    SSV最大值: 0.012658
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0120.npz
+
+处理 mc121...
+  mc121: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8126.2510, Brenner最小值: 4128.1533
+    SSV最大值: 0.015809
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0121.npz
+
+处理 mc122...
+  mc122: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 1721.6688, Brenner最小值: 276.1024
+    SSV最大值: 0.066025
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0122.npz
+
+处理 mc123...
+  mc123: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 2346.2703, Brenner最小值: 577.3298
+    SSV最大值: 0.076102
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0123.npz
+
+处理 mc124...
+  mc124: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 1837.1525, Brenner最小值: 1226.5900
+    SSV最大值: 0.080615
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0124.npz
+
+处理 mc125...
+  mc125: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 3122.1213, Brenner最小值: 798.0363
+    SSV最大值: 0.056931
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0125.npz
+
+处理 mc126...
+  mc126: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 3358.0088, Brenner最小值: 895.1231
+    SSV最大值: 0.103821
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0126.npz
+
+处理 mc127...
+  mc127: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5677.4492, Brenner最小值: 2136.6716
+    SSV最大值: 0.005950
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0127.npz
+
+处理 mc128...
+  mc128: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 4781.6519, Brenner最小值: 3924.3271
+    SSV最大值: 0.005885
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0128.npz
+
+处理 mc129...
+  mc129: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 4810.5732, Brenner最小值: 3261.8062
+    SSV最大值: 0.005451
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0129.npz
+
+处理 mc130...
+  mc130: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 4798.3784, Brenner最小值: 3304.6167
+    SSV最大值: 0.006076
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0130.npz
+
+处理 mc131...
+  mc131: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=16, Z=-7167.80 (绝对值)
+    Brenner最大值: 4792.8296, Brenner最小值: 3266.8401
+    SSV最大值: 0.005876
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0131.npz
+
+处理 mc132...
+  mc132: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 4796.0557, Brenner最小值: 3260.4238
+    SSV最大值: 0.006429
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0132.npz
+
+处理 mc133...
+  mc133: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5046.5063, Brenner最小值: 4603.5288
+    SSV最大值: 0.004631
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0133.npz
+
+处理 mc134...
+  mc134: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=3, Z=-6907.80 (绝对值)
+    Brenner最大值: 4833.5776, Brenner最小值: 3299.4902
+    SSV最大值: 0.005138
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0134.npz
+
+处理 mc135...
+  mc135: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5805.5210, Brenner最小值: 4576.1104
+    SSV最大值: 0.005744
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0135.npz
+
+处理 mc136...
+  mc136: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 4792.9819, Brenner最小值: 3259.8496
+    SSV最大值: 0.006447
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0136.npz
+
+处理 mc137...
+  mc137: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=5, Z=-6947.80 (绝对值)
+    Brenner最大值: 4840.9463, Brenner最小值: 3441.8020
+    SSV最大值: 0.015179
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0137.npz
+
+处理 mc138...
+  mc138: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5190.2275, Brenner最小值: 4410.9805
+    SSV最大值: 0.005850
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0138.npz
+
+处理 mc139...
+  mc139: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 4782.1411, Brenner最小值: 4247.1143
+    SSV最大值: 0.007159
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0139.npz
+
+处理 mc140...
+  mc140: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5470.3989, Brenner最小值: 4656.6621
+    SSV最大值: 0.006318
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0140.npz
+
+处理 mc141...
+  mc141: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=6, Z=-6967.80 (绝对值)
+    Brenner最大值: 4790.5684, Brenner最小值: 3273.5459
+    SSV最大值: 0.006609
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0141.npz
+
+处理 mc142...
+  mc142: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=3, Z=-6907.80 (绝对值)
+    Brenner最大值: 4815.6284, Brenner最小值: 3746.2920
+    SSV最大值: 0.005076
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0142.npz
+
+处理 mc143...
+  mc143: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=8, Z=-7007.80 (绝对值)
+    Brenner最大值: 4814.4204, Brenner最小值: 3291.9565
+    SSV最大值: 0.005710
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0143.npz
+
+处理 mc144...
+  mc144: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=11, Z=-7067.80 (绝对值)
+    Brenner最大值: 4793.2954, Brenner最小值: 4227.2061
+    SSV最大值: 0.006041
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0144.npz
+
+处理 mc145...
+  mc145: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5792.5610, Brenner最小值: 4677.1865
+    SSV最大值: 0.005458
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0145.npz
+
+处理 mc146...
+  mc146: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5750.3799, Brenner最小值: 4505.1021
+    SSV最大值: 0.005738
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0146.npz
+
+处理 mc147...
+  mc147: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=6, Z=-6967.80 (绝对值)
+    Brenner最大值: 4807.3008, Brenner最小值: 3901.5571
+    SSV最大值: 0.004783
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0147.npz
+
+处理 mc148...
+  mc148: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5821.1016, Brenner最小值: 4548.3931
+    SSV最大值: 0.005884
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0148.npz
+
+处理 mc149...
+  mc149: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=6, Z=-6967.80 (绝对值)
+    Brenner最大值: 4788.9619, Brenner最小值: 4571.4863
+    SSV最大值: 0.006025
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0149.npz
+
+处理 mc150...
+  mc150: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=10, Z=-7047.80 (绝对值)
+    Brenner最大值: 4818.6865, Brenner最小值: 4597.3179
+    SSV最大值: 0.004075
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0150.npz
+
+处理 mc151...
+  mc151: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=26, Z=-7367.80 (绝对值)
+    Brenner最大值: 4766.3018, Brenner最小值: 4138.8848
+    SSV最大值: 0.004505
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0151.npz
+
+处理 mc152...
+  mc152: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5019.3652, Brenner最小值: 4237.6943
+    SSV最大值: 0.008903
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0152.npz
+
+处理 mc153...
+  mc153: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=24, Z=-7327.80 (绝对值)
+    Brenner最大值: 3096.4980, Brenner最小值: 1395.5599
+    SSV最大值: 0.032368
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0153.npz
+
+处理 mc154...
+  mc154: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 2099.6904, Brenner最小值: 491.0932
+    SSV最大值: 0.075956
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0154.npz
+
+处理 mc155...
+  mc155: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 1451.7126, Brenner最小值: 390.9108
+    SSV最大值: 0.094859
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0155.npz
+
+处理 mc156...
+  mc156: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=39, Z=-7627.80 (绝对值)
+    Brenner最大值: 2678.7974, Brenner最小值: 1199.0277
+    SSV最大值: 0.040418
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0156.npz
+
+处理 mc157...
+  mc157: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=24, Z=-7327.80 (绝对值)
+    Brenner最大值: 5586.9824, Brenner最小值: 2746.4558
+    SSV最大值: 0.016756
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0157.npz
+
+处理 mc158...
+  mc158: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8314.7207, Brenner最小值: 6708.8164
+    SSV最大值: 0.006673
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0158.npz
+
+处理 mc159...
+  mc159: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=11, Z=-7067.80 (绝对值)
+    Brenner最大值: 8157.4385, Brenner最小值: 6729.1709
+    SSV最大值: 0.006252
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0159.npz
+
+处理 mc160...
+  mc160: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=10, Z=-7047.80 (绝对值)
+    Brenner最大值: 7883.8970, Brenner最小值: 6952.6997
+    SSV最大值: 0.002891
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0160.npz
+
+处理 mc161...
+  mc161: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=8, Z=-7007.80 (绝对值)
+    Brenner最大值: 7725.1313, Brenner最小值: 6340.0762
+    SSV最大值: 0.004822
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0161.npz
+
+处理 mc162...
+  mc162: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=39, Z=-7627.80 (绝对值)
+    Brenner最大值: 7882.5835, Brenner最小值: 6535.4766
+    SSV最大值: 0.002839
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0162.npz
+
+处理 mc163...
+  mc163: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=10, Z=-7047.80 (绝对值)
+    Brenner最大值: 7517.0596, Brenner最小值: 6067.8638
+    SSV最大值: 0.012559
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0163.npz
+
+处理 mc164...
+  mc164: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8291.6016, Brenner最小值: 6301.7266
+    SSV最大值: 0.008496
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0164.npz
+
+处理 mc165...
+  mc165: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8871.8916, Brenner最小值: 6031.3354
+    SSV最大值: 0.006906
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0165.npz
+
+处理 mc166...
+  mc166: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 7745.6558, Brenner最小值: 6111.7383
+    SSV最大值: 0.010566
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0166.npz
+
+处理 mc167...
+  mc167: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 7624.3711, Brenner最小值: 5549.1802
+    SSV最大值: 0.015635
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0167.npz
+
+处理 mc168...
+  mc168: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8708.0215, Brenner最小值: 6143.6387
+    SSV最大值: 0.010042
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0168.npz
+
+处理 mc169...
+  mc169: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8754.1855, Brenner最小值: 5905.6372
+    SSV最大值: 0.003118
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0169.npz
+
+处理 mc170...
+  mc170: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 9926.2559, Brenner最小值: 6172.6523
+    SSV最大值: 0.004228
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0170.npz
+
+处理 mc171...
+  mc171: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 9527.6016, Brenner最小值: 5925.6470
+    SSV最大值: 0.006020
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0171.npz
+
+处理 mc172...
+  mc172: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8534.5508, Brenner最小值: 6133.5757
+    SSV最大值: 0.004948
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0172.npz
+
+处理 mc173...
+  mc173: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8021.2666, Brenner最小值: 6657.4019
+    SSV最大值: 0.004958
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0173.npz
+
+处理 mc174...
+  mc174: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=5, Z=-6947.80 (绝对值)
+    Brenner最大值: 7813.6875, Brenner最小值: 6121.6870
+    SSV最大值: 0.003363
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0174.npz
+
+处理 mc175...
+  mc175: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8428.0195, Brenner最小值: 6595.7651
+    SSV最大值: 0.002862
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0175.npz
+
+处理 mc176...
+  mc176: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8017.6274, Brenner最小值: 6419.9033
+    SSV最大值: 0.011625
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0176.npz
+
+处理 mc177...
+  mc177: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 8141.0044, Brenner最小值: 6798.4146
+    SSV最大值: 0.008012
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0177.npz
+
+处理 mc178...
+  mc178: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=5, Z=-6947.80 (绝对值)
+    Brenner最大值: 7883.4141, Brenner最小值: 6175.1753
+    SSV最大值: 0.021714
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0178.npz
+
+处理 mc179...
+  mc179: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 7794.3193, Brenner最小值: 3629.2429
+    SSV最大值: 0.018939
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0179.npz
+
+处理 mc180...
+  mc180: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5742.3066, Brenner最小值: 1911.3270
+    SSV最大值: 0.030231
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0180.npz
+
+处理 mc181...
+  mc181: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 1495.6104, Brenner最小值: 194.3934
+    SSV最大值: 0.093175
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0181.npz
+
+处理 mc182...
+  mc182: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=2, Z=-6887.80 (绝对值)
+    Brenner最大值: 1559.1836, Brenner最小值: 1069.3142
+    SSV最大值: 0.077824
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0182.npz
+
+处理 mc183...
+  mc183: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=12, Z=-7087.80 (绝对值)
+    Brenner最大值: 3273.7917, Brenner最小值: 2660.6804
+    SSV最大值: 0.025302
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0183.npz
+
+处理 mc184...
+  mc184: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5288.6431, Brenner最小值: 2788.5139
+    SSV最大值: 0.004818
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0184.npz
+
+处理 mc185...
+  mc185: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=22, Z=-7287.80 (绝对值)
+    Brenner最大值: 4796.4053, Brenner最小值: 3460.9856
+    SSV最大值: 0.005530
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0185.npz
+
+处理 mc186...
+  mc186: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=3, Z=-6907.80 (绝对值)
+    Brenner最大值: 4786.1626, Brenner最小值: 3221.4170
+    SSV最大值: 0.006935
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0186.npz
+
+处理 mc187...
+  mc187: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=7, Z=-6987.80 (绝对值)
+    Brenner最大值: 4793.4375, Brenner最小值: 3275.4380
+    SSV最大值: 0.005336
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0187.npz
+
+处理 mc188...
+  mc188: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=8, Z=-7007.80 (绝对值)
+    Brenner最大值: 4796.0049, Brenner最小值: 3273.4082
+    SSV最大值: 0.004536
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0188.npz
+
+处理 mc189...
+  mc189: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5470.5503, Brenner最小值: 4572.6499
+    SSV最大值: 0.005148
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0189.npz
+
+处理 mc190...
+  mc190: 加载了 41 张图像, 尺寸 1024x1376, Z范围 [-7647.8, -6847.8]
+    焦面: idx=40, Z=-7647.80 (绝对值)
+    Brenner最大值: 5168.1421, Brenner最小值: 4561.9351
+    SSV最大值: 0.005395
+    已保存: C:\Users\dengyu\Desktop\科研\autofocus\data\real\sample_0190.npz
+
+处理 mc191...
+Traceback (most recent call last):
+  File "C:\Users\dengyu\Desktop\科研\autofocus\prepare_real_data.py", line 356, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\dengyu\Desktop\科研\autofocus\prepare_real_data.py", line 317, in main
+    raw_data = load_zstack_from_folder(str(folder_path))
+  File "C:\Users\dengyu\Desktop\科研\autofocus\prepare_real_data.py", line 116, in load_zstack_from_folder
+    images = np.stack(images, axis=0)  # (N_z, H, W)
+  File "C:\Users\dengyu\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\_core\shape_base.py", line 467, in stack
+    return _nx.concatenate(expanded_arrays, axis=axis, out=out,
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           dtype=dtype, casting=casting)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 220. MiB for an array with shape (41, 1024, 1376) and data type float32

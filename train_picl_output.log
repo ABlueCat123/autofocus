@@ -1,0 +1,36 @@
+设备: cpu
+骨干网络: resnet18
+加载数据...
+Traceback (most recent call last):
+  File "C:\Users\dengyu\Desktop\科研\autofocus\train_picl.py", line 251, in <module>
+    main(args)
+    ~~~~^^^^^^
+  File "C:\Users\dengyu\Desktop\科研\autofocus\train_picl.py", line 144, in main
+    train_loader, val_loader = create_dataloaders(args.config)
+                               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dengyu\Desktop\科研\autofocus\data\zstack_dataset.py", line 239, in create_dataloaders
+    train_dataset = ZStackDataset(
+        data_dir=cfg['paths']['synthetic_dir'],
+    ...<5 lines>...
+        train_ratio=data_cfg['train_ratio']
+    )
+  File "C:\Users\dengyu\Desktop\科研\autofocus\data\zstack_dataset.py", line 74, in __init__
+    self._preload_metadata()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dengyu\Desktop\科研\autofocus\data\zstack_dataset.py", line 82, in _preload_metadata
+    data = np.load(f)
+  File "C:\Users\dengyu\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\lib\_npyio_impl.py", line 468, in load
+    ret = NpzFile(fid, own_fid=own_fid, allow_pickle=allow_pickle,
+                  pickle_kwargs=pickle_kwargs,
+                  max_header_size=max_header_size)
+  File "C:\Users\dengyu\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\lib\_npyio_impl.py", line 188, in __init__
+    _zip = zipfile_factory(fid)
+  File "C:\Users\dengyu\AppData\Local\Programs\Python\Python313\Lib\site-packages\numpy\lib\_npyio_impl.py", line 103, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dengyu\AppData\Local\Programs\Python\Python313\Lib\zipfile\__init__.py", line 1385, in __init__
+    self._RealGetContents()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dengyu\AppData\Local\Programs\Python\Python313\Lib\zipfile\__init__.py", line 1452, in _RealGetContents
+    raise BadZipFile("File is not a zip file")
+zipfile.BadZipFile: File is not a zip file

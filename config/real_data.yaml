@@ -63,6 +63,9 @@ rl:
     w_stop: 10.0
     w_boundary: -5.0
     focus_threshold: 10.0     # 判定对焦成功阈值 (μm) - 适配步距
+    epsilon_near: 10.0        # 接近焦面阈值（特征距离）- 适配更大Z范围
+    epsilon_far: 80.0         # 远离焦面阈值（特征距离）
+    delta_boundary: 1.0       # 接近/远离奖惩幅度
 
   # Mamba SSM
   mamba:

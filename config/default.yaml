@@ -13,13 +13,13 @@ optics:
 
 # ---------- 数据 ----------
 data:
-  image_size: 512           # 原始图像分辨率
+  image_size: 1024          # 原始图像分辨率(真实数据)
   patch_size: 224           # Patch裁剪尺寸
   patches_per_image: 4      # 每张图像裁剪patch数
   num_synthetic: 200        # 合成Z-stack数量
   z_levels: 201             # 每个stack的Z层数
   train_ratio: 0.8          # 训练集比例
-  num_workers: 4            # DataLoader工作进程数
+  num_workers: 0            # DataLoader工作进程数(Windows设为0)
 
 # ---------- PI-CL 预训练 ----------
 picl:
@@ -44,11 +44,11 @@ picl:
   residual_hidden: 64        # 残差网络隐层维度
 
   # 训练
-  epochs: 200
-  batch_size: 64
+  epochs: 50                # 减少epoch(真实数据较少)
+  batch_size: 16            # 减小batch
   lr: 1.0e-3
   weight_decay: 1.0e-4
-  warmup_epochs: 10
+  warmup_epochs: 5
   min_lr: 1.0e-6
 
 # ---------- RL 训练 ----------
@@ -59,10 +59,13 @@ rl:
   # 奖励函数
   reward:
     w_feature: 1.0           # r_feature 权重
-    w_step: -0.1             # r_step（每步惩罚）
+    w_step: -0.1             # r_step 基准值（实际按对数递增）
     w_stop: 10.0             # r_stop 成功停止奖励
     w_boundary: -5.0         # r_boundary 越界惩罚
     focus_threshold: 2.0     # 判定对焦成功阈值 (μm)
+    epsilon_near: 2.0        # r_boundary 接近焦面阈值（特征距离）
+    epsilon_far: 40.0        # r_boundary 远离焦面阈值（特征距离）
+    delta_boundary: 1.0      # r_boundary 接近/远离奖惩幅度
 
   # Mamba SSM
   mamba:
@@ -82,17 +85,17 @@ rl:
   epsilon_start: 1.0
   epsilon_end: 0.05
   epsilon_decay: 5000        # ε线性衰减步数
-  max_episodes: 10000
-  max_steps_per_episode: 30  # 每episode最大步数
+  max_episodes: 2000         # 减少episode
+  max_steps_per_episode: 20  # 每episode最大步数
 
   # 课程学习
   curriculum:
-    stage1_episodes: 2000    # 阶段1：±10μm 简单范围
-    stage2_episodes: 4000    # 阶段2：±30μm 中等范围
-    stage3_episodes: 10000   # 阶段3：±50μm 完整范围
-    stage1_range: [-10, 10]
-    stage2_range: [-30, 30]
-    stage3_range: [-50, 50]
+    stage1_episodes: 500     # 阶段1：±10μm 简单范围
+    stage2_episodes: 1000    # 阶段2：±30μm 中等范围
+    stage3_episodes: 2000    # 阶段3：±50μm 完整范围
+    stage1_range: [-20, 20]
+    stage2_range: [-40, 40]
+    stage3_range: [-80, 80]
 
 # ---------- 评估 ----------
 eval:
@@ -102,14 +105,14 @@ eval:
 
 # ---------- 路径 ----------
 paths:
-  synthetic_dir: "data/synthetic"
+  synthetic_dir: "data/real"      # 使用真实数据
   real_data_dir: "data/real"
   checkpoint_dir: "checkpoints"
   log_dir: "logs"
   figure_dir: "figures"
 
 # ---------- 设备 ----------
-device: "cuda"               # cuda / cpu
+device: "cpu"               # cuda / cpu (Windows用CPU)
 seed: 42
 
 # ---------- 双层对焦（不平表面）----------

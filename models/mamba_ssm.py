@@ -28,13 +28,14 @@ class SelectiveSSM(nn.Module):
     """
 
     def __init__(self, d_model: int, d_state: int = 16, d_conv: int = 4,
-                 expand: int = 2):
+                 expand: int = 2, dropout: float = 0.1):
         """
         参数:
             d_model: 输入/输出维度
             d_state: SSM状态维度 N
             d_conv: 局部卷积宽度
             expand: 内部扩展因子
+            dropout: Dropout比率
         """
         super().__init__()
         self.d_model = d_model
@@ -45,12 +46,13 @@ class SelectiveSSM(nn.Module):
         # 输入投影: d_model -> 2*d_inner (分成x和gate两路)
         self.in_proj = nn.Linear(d_model, 2 * self.d_inner, bias=False)
 
-        # 局部卷积（捕捉局部模式）
+        # 局部卷积（捕捉局部模式，因果卷积：仅左侧填充）
         self.conv1d = nn.Conv1d(
             self.d_inner, self.d_inner,
-            kernel_size=d_conv, padding=d_conv - 1,
+            kernel_size=d_conv, padding=0,
             groups=self.d_inner, bias=True
         )
+        self.conv_pad = d_conv - 1  # 因果填充量（仅左侧）
 
         # SSM参数投影
         # Δ (步长): d_inner -> d_inner
@@ -72,6 +74,9 @@ class SelectiveSSM(nn.Module):
         # 输出投影
         self.out_proj = nn.Linear(self.d_inner, d_model, bias=False)
 
+        # Dropout（在残差连接之前应用，避免对skip路径做正则化）
+        self.dropout = nn.Dropout(dropout)
+
         # 层归一化
         self.norm = nn.LayerNorm(d_model)
 
@@ -92,9 +97,10 @@ class SelectiveSSM(nn.Module):
         xz = self.in_proj(x)  # (B, L, 2*d_inner)
         x_inner, z = xz.chunk(2, dim=-1)  # 各 (B, L, d_inner)
 
-        # 局部卷积
+        # 因果卷积：仅在左侧（时间前方）填充零
         x_conv = x_inner.transpose(1, 2)  # (B, d_inner, L)
-        x_conv = self.conv1d(x_conv)[:, :, :L]  # 因果卷积，截断padding
+        x_conv = F.pad(x_conv, (self.conv_pad, 0))  # 左侧填充
+        x_conv = self.conv1d(x_conv)  # (B, d_inner, L)
         x_conv = x_conv.transpose(1, 2)  # (B, L, d_inner)
         x_conv = F.silu(x_conv)
 
@@ -111,8 +117,8 @@ class SelectiveSSM(nn.Module):
         y = y + self.D.unsqueeze(0).unsqueeze(0) * x_conv
         y = y * F.silu(z)  # 门控
 
-        # 输出投影 + 残差
-        y = self.out_proj(y) + residual
+        # 输出投影 + dropout + 残差
+        y = self.dropout(self.out_proj(y)) + residual
         return y
 
     def _ssm_scan(self, x, dt, A, B, C):
@@ -159,17 +165,16 @@ class SelectiveSSM(nn.Module):
 
 class MambaBlock(nn.Module):
     """
-    单个Mamba块 = SelectiveSSM + 残差连接
+    单个Mamba块 = SelectiveSSM（内含Pre-Norm + 残差连接 + Dropout）
     """
 
     def __init__(self, d_model: int, d_state: int = 16, d_conv: int = 4,
                  expand: int = 2, dropout: float = 0.1):
         super().__init__()
-        self.ssm = SelectiveSSM(d_model, d_state, d_conv, expand)
-        self.dropout = nn.Dropout(dropout)
+        self.ssm = SelectiveSSM(d_model, d_state, d_conv, expand, dropout)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.dropout(self.ssm(x))
+        return self.ssm(x)
 
 
 class MambaEncoder(nn.Module):

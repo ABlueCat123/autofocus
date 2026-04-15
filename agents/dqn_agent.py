@@ -120,13 +120,15 @@ class DQNAgent:
 
         obs_tensor = torch.from_numpy(obs_seq).unsqueeze(0).to(self.device)  # (1, L, obs_dim)
 
-        if len(action_history) > 0:
-            act_seq = np.array(action_history[-(L - 1):] if L > 1 else [],
-                               dtype=np.int64)
-            # 补齐到与obs_seq同长（最后一步无动作，用0填充）
-            act_padded = np.zeros(L, dtype=np.int64)
-            if len(act_seq) > 0:
-                act_padded[-len(act_seq):] = act_seq
+        if len(action_history) > 0 and L > 1:
+            # 取最近的 L-1 个动作（对齐: obs[i] 对应 action[i-1]）
+            act_seq = np.array(action_history[-(L - 1):], dtype=np.int64)
+            # 第一个obs没有前序动作，用STOP(4)作为占位（动态查找stop_action更好，
+            # 但这里0μm的动作语义上是"无移动"，比-50μm更合理）
+            stop_idx = self.num_actions // 2  # 动作列表中间位置通常是0μm
+            act_padded = np.full(L, stop_idx, dtype=np.int64)
+            # 右对齐填入真实动作
+            act_padded[L - len(act_seq):] = act_seq
             act_tensor = torch.from_numpy(act_padded).unsqueeze(0).to(self.device)
         else:
             act_tensor = None
@@ -181,29 +183,35 @@ class DQNAgent:
         reward_seq = torch.from_numpy(batch['reward_seq']).to(self.device)
         next_obs = torch.from_numpy(batch['next_obs']).to(self.device)
         done = torch.from_numpy(batch['done']).to(self.device)
+        mask = torch.from_numpy(batch['mask']).to(self.device)  # (B, L) 有效位置掩码
 
         # ---------- 当前Q值 ----------
-        q_values = self.q_network(obs_seq, action_seq)  # (B, num_actions)
+        q_values = self.q_network(obs_seq, action_seq, mask=mask)  # (B, num_actions)
         # 取序列最后一个动作对应的Q值
         last_actions = action_seq[:, -1]  # (B,)
         current_q = q_values.gather(1, last_actions.unsqueeze(1)).squeeze(1)  # (B,)
 
         # ---------- 目标Q值（Double DQN）----------
         with torch.no_grad():
-            # 用在线网络选择动作
-            next_obs_seq = obs_seq.clone()
-            # 将next_obs作为新序列的最后一步
+            # 构造下一步的序列（左移一步 + 拼接next_obs）
             next_obs_expanded = next_obs.unsqueeze(1)  # (B, 1, obs_dim)
             next_seq = torch.cat([obs_seq[:, 1:, :], next_obs_expanded], dim=1)
+            # 下一步动作序列：左移一步 + 用零占位符填充最后一步（未知动作）
             next_act_seq = torch.cat([action_seq[:, 1:],
-                                       last_actions.unsqueeze(1)], dim=1)
+                                       torch.zeros(action_seq.size(0), 1,
+                                                   dtype=action_seq.dtype,
+                                                   device=action_seq.device)], dim=1)
+            # 下一步mask：左移一步 + 最后一步有效
+            next_mask = torch.cat([mask[:, 1:],
+                                    torch.ones(mask.size(0), 1,
+                                               device=mask.device)], dim=1)
 
             # 在线网络选动作
-            next_q_online = self.q_network(next_seq, next_act_seq)
+            next_q_online = self.q_network(next_seq, next_act_seq, mask=next_mask)
             best_actions = next_q_online.argmax(dim=-1)  # (B,)
 
             # 目标网络估值
-            next_q_target = self.target_network(next_seq, next_act_seq)
+            next_q_target = self.target_network(next_seq, next_act_seq, mask=next_mask)
             target_q = next_q_target.gather(1, best_actions.unsqueeze(1)).squeeze(1)
 
             # TD目标

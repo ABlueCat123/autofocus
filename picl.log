@@ -1,0 +1,32 @@
+设备: cpu
+骨干网络: resnet18
+加载数据...
+警告: 跳过损坏文件 sample_0025.npz: No data left in file
+训练集大小: 760, 验证集大小: 200
+
+开始PI-CL预训练，共 50 epochs...
+Traceback (most recent call last):
+  File "C:\Users\dengyu\Desktop\科研\autofocus\train_picl.py", line 251, in <module>
+    main(args)
+    ~~~~^^^^^^
+  File "C:\Users\dengyu\Desktop\科研\autofocus\train_picl.py", line 192, in main
+    train_loss, train_components = train_one_epoch(
+                                   ~~~~~~~~~~~~~~~^
+        encoder, criterion, train_loader, optimizer, device, epoch
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\dengyu\Desktop\科研\autofocus\train_picl.py", line 43, in train_one_epoch
+    for batch in train_loader:
+                 ^^^^^^^^^^^^
+  File "C:\Users\dengyu\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py", line 708, in __next__
+    data = self._next_data()
+  File "C:\Users\dengyu\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\dataloader.py", line 764, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+  File "C:\Users\dengyu\AppData\Local\Programs\Python\Python313\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "C:\Users\dengyu\Desktop\科研\autofocus\data\zstack_dataset.py", line 114, in __getitem__
+    meta = self.metadata[file_idx]
+           ~~~~~~~~~~~~~^^^^^^^^^^
+IndexError: list index out of range

@@ -64,9 +64,10 @@ class PICLLoss(nn.Module):
         返回:
             total_loss, loss_dict
         """
-        # 对比损失
+        # 对比损失（传入Δz用于负样本加权）
         l_contrast = self.contrast_loss(projections_anchor, projections_pos,
-                                        projections_neg)
+                                        projections_neg,
+                                        dz_pos=dz_pos, dz_neg=dz_neg)
 
         # 物理损失（L_mono + α₂·L_OTF）
         l_physics, l_mono, l_otf = self.physics_loss(
@@ -74,9 +75,10 @@ class PICLLoss(nn.Module):
             z_anchor, z_pos, z_neg
         )
 
-        # 有序triplet损失
+        # 有序triplet损失（传入Z坐标实现方向敏感性）
         l_order = self.order_loss(features_anchor, features_pos, features_neg,
-                                  dz_pos, dz_neg)
+                                  dz_pos, dz_neg,
+                                  z_anchor=z_anchor, z_pos=z_pos, z_neg=z_neg)
 
         # 总损失
         total = self.alpha1 * l_contrast + l_physics + self.alpha3 * l_order

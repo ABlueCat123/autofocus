@@ -1,0 +1,127 @@
+# ============================================================
+# 新数据配置：适配 E:\newdata_npz_all (121个Z-stack, 20层, 步距20μm)
+# ============================================================
+
+# ---------- 物理参数 ----------
+optics:
+  wavelength: 0.55
+  NA: 0.75
+  n: 1.0
+  pixel_size: 0.1
+  z_range: [-400, 400]      # 覆盖所有样本的Z范围
+  z_step: 20.0              # 步距20μm
+
+# ---------- 数据 ----------
+data:
+  image_size: 1024
+  patch_size: 224
+  patches_per_image: 4
+  num_synthetic: 0
+  z_levels: 20
+  train_ratio: 0.8
+  num_workers: 0
+
+# ---------- PI-CL 预训练 ----------
+picl:
+  backbone: "resnet18"
+  feature_dim: 512
+  proj_dims: [512, 256, 128]
+  temperature: 0.07
+  delta_z_pos: 30.0          # 正样本最大Δz: 1.5步 = 30μm
+  delta_z_neg_min: 80.0      # 负样本最小Δz: 4步 = 80μm
+  alpha1: 1.0
+  alpha2: 0.3
+  alpha3: 0.5
+  mono_margin: 0.1
+  order_margin: 0.2
+  residual_hidden: 64
+  epochs: 60
+  batch_size: 16
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  warmup_epochs: 5
+  min_lr: 1.0e-6
+
+# ---------- RL 训练 ----------
+rl:
+  actions: [-200, -100, -40, -20, 0, 20, 40, 100, 200]   # 适配20μm步距
+  reward:
+    w_feature: 1.0
+    w_step: -0.1
+    w_stop: 10.0
+    w_boundary: -5.0
+    focus_threshold: 20.0     # 成功阈值 = 1步 = 20μm
+    epsilon_near: 20.0
+    epsilon_far: 100.0
+    delta_boundary: 1.0
+  mamba:
+    d_model: 128
+    d_state: 16
+    d_conv: 4
+    expand: 2
+    num_layers: 2
+  gamma: 0.99
+  lr: 5.0e-4
+  batch_size: 32
+  buffer_size: 50000
+  seq_len: 15
+  target_update_freq: 300
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay: 3000
+  max_episodes: 5000
+  max_steps_per_episode: 15
+  curriculum:
+    stage1_episodes: 1000
+    stage2_episodes: 3000
+    stage3_episodes: 5000
+    stage1_range: [-60, 60]
+    stage2_range: [-150, 150]
+    stage3_range: [-300, 300]
+
+# ---------- 评估 ----------
+eval:
+  num_episodes: 200
+  success_threshold: 20.0
+  precision_threshold: 10.0
+
+# ---------- 路径 ----------
+paths:
+  synthetic_dir: "E:/newdata_npz_all"
+  real_data_dir: "E:/newdata_npz_all"
+  checkpoint_dir: "checkpoints_newdata"
+  log_dir: "logs_newdata"
+  figure_dir: "figures_newdata"
+
+# ---------- 设备 ----------
+device: "cuda"
+seed: 42
+
+# ---------- 双层对焦 ----------
+dual_focus:
+  enabled: true
+  ssv:
+    grid_size: 4
+    metric: "brenner"
+    min_brightness: 0.05
+    flat_threshold: 0.01
+  synthetic:
+    ratio_uneven: 0.5
+    max_height: 30.0
+    min_height: 5.0
+    num_bumps_range: [3, 8]
+    block_size: 64
+  uniformity:
+    hidden_dim: 128
+    lr: 1.0e-3
+    epochs: 15
+    batch_size: 16
+  reward_phase2:
+    w_ssv: 2.0
+    w_direction: 0.3
+    w_step: -0.1
+    w_stop_top: 8.0
+    top_threshold: 30.0
+  injection:
+    depth_below_flat: 20.0
+    safety_margin: 5.0

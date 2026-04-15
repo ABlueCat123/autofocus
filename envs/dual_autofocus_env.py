@@ -225,11 +225,18 @@ class DualAutoFocusEnv:
             return obs, reward, terminated, truncated, info
 
         if self.phase == 1:
+            phase_before = self.phase
             reward, terminated = self._step_phase1(action, new_z)
+            phase_switched = (self.phase != phase_before)
         else:
+            phase_switched = False
             reward, terminated = self._step_phase2(action, new_z)
 
         self.current_z = new_z
+
+        # 如果刚刚切换了Phase，用新z位置初始化Phase 2的prev_ssv
+        if phase_switched:
+            self.prev_ssv = self._get_ssv_at_z(self.current_z)
 
         # 超时截断
         if self.current_step >= self.max_steps:
@@ -237,15 +244,18 @@ class DualAutoFocusEnv:
                 # Phase 1超时：自动记录当前位置为Z_flat，切换Phase 2
                 self.z_flat_found = self.current_z
                 self._switch_to_phase2()
+                phase_switched = True
             else:
                 truncated = True
 
         obs = self._get_observation(self.current_z)
-        info = self._make_info()
+        info = self._make_info(phase_switched=phase_switched)
         return obs, reward, terminated, truncated, info
 
     def _step_phase1(self, action, new_z):
-        """Phase 1: 找Z_flat（与原环境逻辑相同）"""
+        """Phase 1: 找Z_flat（与原环境逻辑相同）
+        Note: Phase 1的STOP不终止episode，而是切换到Phase 2（双阶段设计）
+        """
         obs = self._get_observation(new_z)
         curr_feat_dist = self._feature_distance(obs)
 
@@ -254,7 +264,10 @@ class DualAutoFocusEnv:
             r_feature = (self.prev_feat_dist - curr_feat_dist) / (self.prev_feat_dist + 1e-8)
         else:
             r_feature = 0
-        reward = self.rw1['w_feature'] * r_feature + self.rw1['w_step']
+
+        # r_step: 对数递增惩罚（与AutoFocusEnv一致）
+        step_penalty = self.rw1['w_step'] * np.log(self.current_step + 1) / np.log(self.max_steps + 1)
+        reward = self.rw1['w_feature'] * r_feature + step_penalty
 
         terminated = False
         if action == self.stop_action:
@@ -264,7 +277,7 @@ class DualAutoFocusEnv:
             else:
                 reward -= self.rw1['w_stop'] * 0.5
 
-            # 记录Z_flat并切换到Phase 2
+            # 记录Z_flat并切换到Phase 2（不终止episode）
             self.z_flat_found = new_z
             self._switch_to_phase2()
 
@@ -289,7 +302,9 @@ class DualAutoFocusEnv:
         elif dz < 0:
             reward -= self.rw2['w_direction'] * 0.5
 
-        reward += self.rw2['w_step']
+        # r_step: 对数递增惩罚（与Phase 1一致）
+        step_penalty = self.rw2['w_step'] * np.log(self.current_step + 1) / np.log(self.max_steps + 1)
+        reward += step_penalty
 
         terminated = False
         if action == self.stop_action:
@@ -309,10 +324,11 @@ class DualAutoFocusEnv:
         self.current_step = 0  # 重置Phase内步数
         self.prev_ssv = self._get_ssv_at_z(self.current_z)
 
-    def _make_info(self):
+    def _make_info(self, phase_switched=False):
         return {
             'z_position': self.current_z,
             'phase': self.phase,
+            'phase_switched': phase_switched,
             'z_flat_true': self.z_flat_true,
             'z_top_true': self.z_top_true,
             'z_flat_found': self.z_flat_found,

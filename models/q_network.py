@@ -83,7 +83,8 @@ class MambaQNetwork(nn.Module):
         )
 
     def forward(self, obs_seq: torch.Tensor,
-                action_seq: torch.Tensor = None) -> torch.Tensor:
+                action_seq: torch.Tensor = None,
+                mask: torch.Tensor = None) -> torch.Tensor:
         """
         前向传播
 
@@ -91,6 +92,7 @@ class MambaQNetwork(nn.Module):
             obs_seq: (B, L, obs_dim) 观测序列
             action_seq: (B, L) 动作序列（长整型索引）
                 如果为None，使用仅观测投影
+            mask: (B, L) 有效位置掩码（1=有效, 0=填充），None则全部有效
         返回:
             q_values: (B, num_actions) 最后一步的Q值
         """
@@ -104,6 +106,10 @@ class MambaQNetwork(nn.Module):
             projected = self.input_proj(combined)  # (B, L, d_model)
         else:
             projected = self.obs_only_proj(obs_seq)  # (B, L, d_model)
+
+        # 对填充位置置零，防止污染Mamba隐状态
+        if mask is not None:
+            projected = projected * mask.unsqueeze(-1)  # (B, L, d_model)
 
         # Mamba编码
         encoded = self.mamba(projected)  # (B, L, d_model)
@@ -120,6 +126,7 @@ class MambaQNetwork(nn.Module):
 
     def get_q_for_sequence(self, obs_seq: torch.Tensor,
                            action_seq: torch.Tensor = None,
+                           mask: torch.Tensor = None,
                            return_all_steps: bool = False) -> torch.Tensor:
         """
         获取序列中每一步或最后一步的Q值
@@ -127,6 +134,7 @@ class MambaQNetwork(nn.Module):
         参数:
             obs_seq: (B, L, obs_dim)
             action_seq: (B, L)
+            mask: (B, L) 有效位置掩码（1=有效, 0=填充），None则全部有效
             return_all_steps: 是否返回所有步的Q值
         返回:
             如果return_all_steps: (B, L, num_actions)
@@ -140,6 +148,9 @@ class MambaQNetwork(nn.Module):
             projected = self.input_proj(combined)
         else:
             projected = self.obs_only_proj(obs_seq)
+
+        if mask is not None:
+            projected = projected * mask.unsqueeze(-1)
 
         encoded = self.mamba(projected)  # (B, L, d_model)
 

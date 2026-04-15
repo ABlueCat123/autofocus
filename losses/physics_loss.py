@@ -4,13 +4,12 @@ L_physics = L_mono + α₂·L_OTF: 物理信息损失
 双层设计:
     L_mono: 单调性损失（核心，不依赖PSF模型）
         - 确保特征距离随离焦量单调递增
-    L_OTF: OTF能量一致性损失（辅助软引导 + 可学习残差 g_φ）
-        - 引导特征空间距离与OTF解析能量对齐
+    L_OTF: OTF距离一致性损失（辅助软引导 + 可学习残差 g_φ）
+        - 引导特征空间距离与理论OTF函数L2距离对齐
 """
 import torch
 import torch.nn as nn
 import numpy as np
-from utils.optics import compute_otf_energy
 
 
 class MonotonicityLoss(nn.Module):
@@ -54,92 +53,111 @@ class MonotonicityLoss(nn.Module):
 
 class OTFLoss(nn.Module):
     """
-    OTF能量一致性损失 L_OTF
+    OTF距离一致性损失 L_OTF
 
-    辅助软引导: 特征空间距离应与OTF能量差成正比
-        L_OTF = MSE( ||f_a - f_b||, |E_OTF(Δz_a) - E_OTF(Δz_b)| + g_φ(Δz) )
+    按方案公式:
+        L_OTF = (1/|Q|) Σ_{(i,j)∈Q} ( ||f_i - f_j||_2 - γ · D̂_PSF(Δz_i, Δz_j) )^2
 
     其中:
-        - E_OTF(Δz) 是OTF解析能量
-        - g_φ(Δz) 是可学习残差补偿
-        - Δz = |z_a - z_b|
+        - D̂_PSF(Δz_i, Δz_j) = D_PSF(Δz_i, Δz_j) + g_φ(Δz_i, Δz_j)
+        - D_PSF = ||OTF(Δz_i) - OTF(Δz_j)||_2  （OTF函数的L2距离）
+        - g_φ 为可学习残差补偿网络
+        - γ 为缩放系数
 
-    作为辅助损失使用（权重α₂较小），即使OTF模型不精确也不会主导训练
+    OTF函数L2距离通过查找表实现（预计算并缓存）
     """
 
     def __init__(self, residual_net: nn.Module = None,
-                 wavelength: float = 0.55, NA: float = 0.75, n: float = 1.0):
+                 wavelength: float = 0.55, NA: float = 0.75, n: float = 1.0,
+                 gamma: float = 1.0):
         """
         参数:
             residual_net: 残差补偿网络 g_φ（可选，None则不使用残差）
             wavelength, NA, n: 光学参数
+            gamma: 缩放系数，使物理距离与特征距离在同一量级
         """
         super().__init__()
         self.residual_net = residual_net
         self.wavelength = wavelength
         self.NA = NA
         self.n = n
+        self.gamma = gamma
 
-        # 预计算OTF能量查找表（加速训练）
-        self._build_lut()
+        # 预计算OTF向量查找表
+        self._build_otf_lut()
 
-    def _build_lut(self, z_max: float = 200.0, n_points: int = 2000):
-        """构建OTF能量查找表"""
+    def _build_otf_lut(self, z_max: float = 200.0, n_points: int = 500,
+                       freq_samples: int = 64):
+        """
+        构建OTF向量查找表：对每个离焦量Δz，存储离散化的OTF向量
+
+        D_PSF(Δz_i, Δz_j) = ||OTF_vec(Δz_i) - OTF_vec(Δz_j)||_2
+        """
         z_values = np.linspace(0, z_max, n_points)
-        energies = np.array([compute_otf_energy(z, self.wavelength, self.NA, self.n)
-                             for z in z_values])
-        # 归一化到[0, 1]
-        e_max = energies.max()
-        if e_max > 0:
-            energies = energies / e_max
+
+        # 构建频率网格（一维径向采样足够计算L2距离）
+        f_cutoff = 2.0 * self.NA / self.wavelength
+        rho = np.linspace(0, 1, freq_samples)  # 归一化径向频率
+
+        # 为每个Δz计算OTF径向剖面
+        otf_profiles = np.zeros((n_points, freq_samples), dtype=np.float32)
+        for i, dz in enumerate(z_values):
+            W20 = dz * self.n * (1.0 - np.sqrt(1.0 - (self.NA / self.n) ** 2)) / self.wavelength
+            otf_infocus = np.where(
+                rho < 1.0,
+                (2.0 / np.pi) * (np.arccos(rho.clip(0, 1 - 1e-8)) -
+                                  rho * np.sqrt(np.maximum(1.0 - rho ** 2, 0))),
+                0.0
+            )
+            defocus_mod = np.sinc(W20 * rho ** 2)
+            otf_profiles[i] = otf_infocus * defocus_mod
 
         self.register_buffer('lut_z', torch.from_numpy(z_values).float())
-        self.register_buffer('lut_energy', torch.from_numpy(energies).float())
+        self.register_buffer('lut_otf', torch.from_numpy(otf_profiles).float())
+        self.z_step = z_max / (n_points - 1)
 
-    def _lookup_energy(self, dz: torch.Tensor) -> torch.Tensor:
-        """通过线性插值查找OTF能量"""
+    def _lookup_otf_vector(self, dz: torch.Tensor) -> torch.Tensor:
+        """通过线性插值查找OTF向量"""
         dz_abs = dz.abs()
-        # 线性插值
-        idx_float = dz_abs / (self.lut_z[-1] / (len(self.lut_z) - 1))
+        idx_float = dz_abs / self.z_step
         idx_float = torch.clamp(idx_float, 0, len(self.lut_z) - 2)
         idx_low = idx_float.long()
         idx_high = idx_low + 1
-        frac = idx_float - idx_low.float()
-        energy = self.lut_energy[idx_low] * (1 - frac) + self.lut_energy[idx_high] * frac
-        return energy
+        frac = (idx_float - idx_low.float()).unsqueeze(-1)  # (B, 1)
+        otf_low = self.lut_otf[idx_low]   # (B, freq_samples)
+        otf_high = self.lut_otf[idx_high]  # (B, freq_samples)
+        return otf_low * (1 - frac) + otf_high * frac  # (B, freq_samples)
 
     def forward(self, features_a: torch.Tensor, features_b: torch.Tensor,
                 z_a: torch.Tensor, z_b: torch.Tensor) -> torch.Tensor:
         """
         参数:
             features_a, features_b: (B, D) 两个样本的骨干特征
-            z_a, z_b: (B,) 两个样本的z位置 (μm)
+            z_a, z_b: (B,) 两个样本的z位置（相对焦面的离焦量）(μm)
         返回:
             loss: 标量
         """
-        # 确保float32类型一致
         z_a = z_a.float()
         z_b = z_b.float()
 
         # 特征空间距离
         feat_dist = torch.norm(features_a - features_b, dim=-1)  # (B,)
 
-        # OTF能量差（target）
-        energy_a = self._lookup_energy(z_a)
-        energy_b = self._lookup_energy(z_b)
-        energy_diff = (energy_a - energy_b).abs()  # (B,)
+        # OTF函数L2距离: D_PSF = ||OTF(Δz_a) - OTF(Δz_b)||_2
+        otf_a = self._lookup_otf_vector(z_a)  # (B, freq_samples)
+        otf_b = self._lookup_otf_vector(z_b)  # (B, freq_samples)
+        d_psf = torch.norm(otf_a - otf_b, dim=-1)  # (B,)
 
-        # 可学习残差补偿
+        # 可学习残差补偿: D̂_PSF = D_PSF + g_φ(Δz_a, Δz_b)
         if self.residual_net is not None:
-            dz = (z_a - z_b).abs().float()
-            residual = self.residual_net(dz)  # (B,)
-            target = energy_diff + residual
+            residual = self.residual_net(z_a, z_b)  # (B,)
+            d_psf_hat = d_psf + residual
         else:
-            target = energy_diff
+            d_psf_hat = d_psf
 
-        # 归一化特征距离到相似尺度
+        # 归一化到相似尺度后计算MSE
         feat_dist_norm = feat_dist / (feat_dist.detach().max() + 1e-8)
-        target_norm = target / (target.detach().max() + 1e-8)
+        target_norm = (self.gamma * d_psf_hat) / (d_psf_hat.detach().abs().max() + 1e-8)
 
         loss = nn.functional.mse_loss(feat_dist_norm, target_norm)
         return loss
