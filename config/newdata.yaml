@@ -44,13 +44,13 @@ picl:
 
 # ---------- RL 训练 ----------
 rl:
-  actions: [-200, -100, -40, -20, 0, 20, 40, 100, 200]   # 适配20μm步距
+  actions: [-100, -60, -40, -20, 0, 20, 40, 60, 100]   # 最大±100μm，匹配Z-stack headroom
   reward:
-    w_feature: 1.0
+    w_feature: 2.0             # 提升特征奖励权重
     w_step: -0.1
-    w_stop: 10.0
+    w_stop: 15.0               # 提升停止奖励
     w_boundary: -5.0
-    focus_threshold: 20.0     # 成功阈值 = 1步 = 20μm
+    focus_threshold: 30.0      # 放宽到1.5步(30μm)，更现实的成功阈值
     epsilon_near: 20.0
     epsilon_far: 100.0
     delta_boundary: 1.0
@@ -60,20 +60,20 @@ rl:
     d_conv: 4
     expand: 2
     num_layers: 2
-  gamma: 0.99
-  lr: 5.0e-4
+  gamma: 0.95                  # 稍微降低，缩短有效视野
+  lr: 3.0e-4                   # 降低学习率
   batch_size: 32
   buffer_size: 50000
-  seq_len: 15
-  target_update_freq: 300
+  seq_len: 10                  # 缩短序列长度
+  target_update_freq: 1000     # 降低目标网络更新频率，更稳定
   epsilon_start: 1.0
-  epsilon_end: 0.05
-  epsilon_decay: 3000
+  epsilon_end: 0.1             # 保持更多探索
+  epsilon_decay: 4000          # 延长衰减
   max_episodes: 5000
-  max_steps_per_episode: 15
-  curriculum:
-    stage1_episodes: 1000
-    stage2_episodes: 3000
+  max_steps_per_episode: 10    # 缩短episode，逼agent更快决策
+  curriculum:                   # 相对焦面的偏移范围
+    stage1_episodes: 1500
+    stage2_episodes: 3500
     stage3_episodes: 5000
     stage1_range: [-60, 60]
     stage2_range: [-150, 150]
@@ -89,9 +89,9 @@ eval:
 paths:
   synthetic_dir: "E:/newdata_npz_all"
   real_data_dir: "E:/newdata_npz_all"
-  checkpoint_dir: "checkpoints_newdata"
-  log_dir: "logs_newdata"
-  figure_dir: "figures_newdata"
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+  figure_dir: "figures"
 
 # ---------- 设备 ----------
 device: "cuda"

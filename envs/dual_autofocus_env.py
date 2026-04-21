@@ -71,8 +71,8 @@ class DualAutoFocusEnv:
         self.focus_index_top = focus_index_top
         self.z_flat_true = z_positions[focus_index_flat]
         self.z_top_true = z_positions[focus_index_top]
-        self.z_min = z_positions[0]
-        self.z_max = z_positions[-1]
+        self.z_min = float(z_positions.min())
+        self.z_max = float(z_positions.max())
 
         self.ssv_curve = ssv_curve
         self.ssv_max = ssv_curve.max() if ssv_curve.max() > 0 else 1.0
@@ -180,9 +180,12 @@ class DualAutoFocusEnv:
         self.z_flat_found = None
         self.prev_ssv = None
 
-        # 随机初始化z
+        # 随机初始化z（init_range 相对于焦面，clamp到Z-stack边界内）
         if self.init_range is not None:
-            z_low, z_high = self.init_range
+            z_low = max(self.z_min, self.z_flat_true + self.init_range[0])
+            z_high = min(self.z_max, self.z_flat_true + self.init_range[1])
+            if z_low >= z_high:
+                z_low, z_high = self.z_min, self.z_max
         else:
             z_low, z_high = self.z_min, self.z_max
         self.current_z = self.rng.uniform(z_low, z_high)

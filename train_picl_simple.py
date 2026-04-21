@@ -17,10 +17,10 @@ from data.zstack_dataset import create_dataloaders
 
 def main():
     # 加载配置
-    with open('config/default.yaml', 'r', encoding='utf-8') as f:
+    with open('config/newdata.yaml', 'r', encoding='utf-8') as f:
         cfg = yaml.safe_load(f)
-    
-    device = torch.device('cpu')
+
+    device = torch.device(cfg.get('device', 'cpu'))
     print(f"设备: {device}")
     
     # 创建目录
@@ -29,7 +29,7 @@ def main():
     
     # 数据加载
     print("加载数据...")
-    train_loader, val_loader = create_dataloaders('config/default.yaml')
+    train_loader, val_loader = create_dataloaders('config/newdata.yaml')
     print(f"训练集: {len(train_loader.dataset)}, 验证集: {len(val_loader.dataset)}")
     
     # 简化模型:使用更小的backbone
@@ -76,19 +76,19 @@ def main():
         n_batches = 0
         
         for batch in train_loader:
-            anchor = batch['anchor'].float()
-            positive = batch['positive'].float()
-            negative = batch['negative'].float()
-            
+            anchor = batch['anchor'].float().to(device)
+            positive = batch['positive'].float().to(device)
+            negative = batch['negative'].float().to(device)
+
             feat_a, proj_a = encoder(anchor)
             feat_p, proj_p = encoder(positive)
             feat_n, proj_n = encoder(negative)
-            
+
             loss, loss_dict = criterion(
                 proj_a, proj_p, proj_n,
                 feat_a, feat_p, feat_n,
-                batch['z_anchor'], batch['z_pos'], batch['z_neg'],
-                batch['dz_pos'], batch['dz_neg']
+                batch['z_anchor'].to(device), batch['z_pos'].to(device), batch['z_neg'].to(device),
+                batch['dz_pos'].to(device), batch['dz_neg'].to(device)
             )
             
             optimizer.zero_grad()
@@ -107,19 +107,19 @@ def main():
         val_batches = 0
         with torch.no_grad():
             for batch in val_loader:
-                anchor = batch['anchor'].float()
-                positive = batch['positive'].float()
-                negative = batch['negative'].float()
-                
+                anchor = batch['anchor'].float().to(device)
+                positive = batch['positive'].float().to(device)
+                negative = batch['negative'].float().to(device)
+
                 feat_a, proj_a = encoder(anchor)
                 feat_p, proj_p = encoder(positive)
                 feat_n, proj_n = encoder(negative)
-                
+
                 loss, _ = criterion(
                     proj_a, proj_p, proj_n,
                     feat_a, feat_p, feat_n,
-                    batch['z_anchor'], batch['z_pos'], batch['z_neg'],
-                    batch['dz_pos'], batch['dz_neg']
+                    batch['z_anchor'].to(device), batch['z_pos'].to(device), batch['z_neg'].to(device),
+                    batch['dz_pos'].to(device), batch['dz_neg'].to(device)
                 )
                 val_loss += loss.item()
                 val_batches += 1

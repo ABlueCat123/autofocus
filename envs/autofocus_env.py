@@ -102,8 +102,8 @@ class AutoFocusEnv(_BaseEnv):
         self.z_positions = z_positions
         self.focus_index = focus_index
         self.focus_z = z_positions[focus_index]
-        self.z_min = z_positions[0]
-        self.z_max = z_positions[-1]
+        self.z_min = float(z_positions.min())
+        self.z_max = float(z_positions.max())
         self.z_step = abs(z_positions[1] - z_positions[0]) if len(z_positions) > 1 else 0.5
 
         self.encoder = encoder
@@ -195,7 +195,11 @@ class AutoFocusEnv(_BaseEnv):
 
         # 随机初始化z位置
         if self.init_range is not None:
-            z_low, z_high = self.init_range
+            # init_range 是相对于焦面的偏移范围，clamp到Z-stack边界内
+            z_low = max(self.z_min, self.focus_z + self.init_range[0])
+            z_high = min(self.z_max, self.focus_z + self.init_range[1])
+            if z_low >= z_high:
+                z_low, z_high = self.z_min, self.z_max
         else:
             z_low, z_high = self.z_min, self.z_max
 
