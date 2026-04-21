@@ -34,6 +34,7 @@ class DQNAgent:
                  epsilon_start: float = 1.0,
                  epsilon_end: float = 0.05,
                  epsilon_decay: int = 5000,
+                 n_step: int = 3,
                  device: str = 'cpu'):
         """
         参数:
@@ -47,6 +48,7 @@ class DQNAgent:
             batch_size: 训练批大小
             target_update_freq: 目标网络更新频率（步）
             epsilon_start/end/decay: ε-greedy参数
+            n_step: multi-step return 的步数
             device: 计算设备
         """
         self.num_actions = num_actions
@@ -55,6 +57,11 @@ class DQNAgent:
         self.target_update_freq = target_update_freq
         self.device = torch.device(device)
         self.seq_len = seq_len
+        self.n_step = n_step
+
+        # 动态确定 stop_action 索引（0μm 动作）
+        # 默认动作列表中 0 对应 STOP
+        self.stop_action_idx = num_actions // 2
 
         # ε-greedy参数
         self.epsilon_start = epsilon_start
@@ -123,9 +130,8 @@ class DQNAgent:
         if len(action_history) > 0 and L > 1:
             # 取最近的 L-1 个动作（对齐: obs[i] 对应 action[i-1]）
             act_seq = np.array(action_history[-(L - 1):], dtype=np.int64)
-            # 第一个obs没有前序动作，用STOP(4)作为占位（动态查找stop_action更好，
-            # 但这里0μm的动作语义上是"无移动"，比-50μm更合理）
-            stop_idx = self.num_actions // 2  # 动作列表中间位置通常是0μm
+            # 第一个obs没有前序动作，用STOP动作作为占位
+            stop_idx = self.stop_action_idx
             act_padded = np.full(L, stop_idx, dtype=np.int64)
             # 右对齐填入真实动作
             act_padded[L - len(act_seq):] = act_seq
@@ -191,7 +197,7 @@ class DQNAgent:
         last_actions = action_seq[:, -1]  # (B,)
         current_q = q_values.gather(1, last_actions.unsqueeze(1)).squeeze(1)  # (B,)
 
-        # ---------- 目标Q值（Double DQN）----------
+        # ---------- 目标Q值（Double DQN + n-step return）----------
         with torch.no_grad():
             # 构造下一步的序列（左移一步 + 拼接next_obs）
             next_obs_expanded = next_obs.unsqueeze(1)  # (B, 1, obs_dim)
@@ -214,9 +220,14 @@ class DQNAgent:
             next_q_target = self.target_network(next_seq, next_act_seq, mask=next_mask)
             target_q = next_q_target.gather(1, best_actions.unsqueeze(1)).squeeze(1)
 
-            # TD目标
-            last_rewards = reward_seq[:, -1]
-            td_target = last_rewards + self.gamma * target_q * (1 - done)
+            # n-step return: 累积最后n_step步的奖励
+            n = min(self.n_step, reward_seq.size(1))
+            n_step_rewards = reward_seq[:, -n:]  # (B, n)
+            # 计算折扣累积: Σ γ^i * r_{t+i}
+            discounts = torch.pow(self.gamma, torch.arange(n, dtype=torch.float32,
+                                                           device=reward_seq.device))
+            n_step_return = (n_step_rewards * discounts.unsqueeze(0)).sum(dim=1)  # (B,)
+            td_target = n_step_return + (self.gamma ** n) * target_q * (1 - done)
 
         # ---------- 损失与更新 ----------
         loss = nn.functional.smooth_l1_loss(current_q, td_target)

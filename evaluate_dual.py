@@ -15,6 +15,7 @@ from envs.dual_autofocus_env import DualAutoFocusEnv
 from agents.dqn_agent import DQNAgent
 from utils.metrics import (find_dual_focus_planes, success_rate,
                            average_steps, rmse)
+from train_dual import create_dual_env, load_mixed_dataset
 
 
 def evaluate_two_stage(encoder, dataset_samples, config, device,
@@ -195,7 +196,6 @@ def evaluate_end_to_end(encoder, uniformity_head, dataset_samples, config,
     for ep in range(min(num_episodes, len(dataset_samples))):
         sample = dataset_samples[ep % len(dataset_samples)]
 
-        from train_dual import create_dual_env
         env = create_dual_env(sample, encoder, uniformity_head, config, device)
 
         obs, info = env.reset()
@@ -270,7 +270,6 @@ def main(args):
         p.requires_grad = False
 
     # 加载数据
-    from train_dual import load_mixed_dataset
     samples = load_mixed_dataset(config)
     num_eps = min(config['eval']['num_episodes'], len(samples))
 

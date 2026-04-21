@@ -89,7 +89,8 @@ class SequenceReplayBuffer:
                 'reward_seq': reward_seq.astype(np.float32),
                 'next_obs': next_obs.astype(np.float32),
                 'done': done,
-                'mask': mask.astype(np.float32)
+                'mask': mask.astype(np.float32),
+                'valid_len': seq_length  # 记录有效长度，用于SSM causal mask
             })
 
     def sample(self, batch_size: int) -> dict:

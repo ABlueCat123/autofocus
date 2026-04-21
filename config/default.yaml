@@ -45,7 +45,8 @@ picl:
 
   # 训练
   epochs: 50                # 减少epoch(真实数据较少)
-  batch_size: 16            # 减小batch
+  batch_size: 16            # 物理batch size
+  grad_accum_steps: 4       # 梯度累积步数（等效batch=16×4=64）
   lr: 1.0e-3
   weight_decay: 1.0e-4
   warmup_epochs: 5

@@ -190,6 +190,9 @@ class MambaEncoder(nn.Module):
                  d_conv: int = 4, expand: int = 2,
                  num_layers: int = 2, dropout: float = 0.1):
         super().__init__()
+        self.d_model = d_model
+        self.d_state = d_state
+        self.num_layers = num_layers
         self.layers = nn.ModuleList([
             MambaBlock(d_model, d_state, d_conv, expand, dropout)
             for _ in range(num_layers)
@@ -206,3 +209,85 @@ class MambaEncoder(nn.Module):
         for layer in self.layers:
             x = layer(x)
         return self.final_norm(x)
+
+    def init_streaming_state(self, batch_size: int = 1,
+                              device: torch.device = None) -> list:
+        """
+        初始化流式推理的隐状态
+
+        返回:
+            states: list of per-layer hidden states,
+                    每个元素为 (h, conv_cache)
+                    h: (B, d_inner, d_state) SSM隐状态
+                    conv_cache: (B, d_inner, d_conv-1) 卷积缓存
+        """
+        states = []
+        for layer in self.layers:
+            ssm = layer.ssm
+            d_inner = ssm.d_inner
+            d_state = ssm.d_state
+            d_conv = ssm.d_conv
+            dev = device or next(ssm.parameters()).device
+
+            h = torch.zeros(batch_size, d_inner, d_state, device=dev)
+            conv_cache = torch.zeros(batch_size, d_inner, d_conv - 1, device=dev)
+            states.append((h, conv_cache))
+        return states
+
+    @torch.no_grad()
+    def streaming_forward(self, x: torch.Tensor, states: list) -> tuple:
+        """
+        流式推理：处理单步输入，维护隐状态
+
+        用于在线部署时逐步处理，无需重放完整序列。
+
+        参数:
+            x: (B, 1, d_model) 单步输入
+            states: init_streaming_state() 返回的隐状态列表
+        返回:
+            y: (B, 1, d_model) 编码输出
+            new_states: 更新后的隐状态列表
+        """
+        new_states = []
+        for i, layer in enumerate(self.layers):
+            ssm = layer.ssm
+            h, conv_cache = states[i]
+            residual = x
+            x_norm = ssm.norm(x)
+
+            xz = ssm.in_proj(x_norm)
+            x_inner, z = xz.chunk(2, dim=-1)
+
+            # 因果卷积：用缓存拼接
+            x_conv = x_inner.transpose(1, 2)  # (B, d_inner, 1)
+            x_conv = torch.cat([conv_cache, x_conv], dim=2)  # (B, d_inner, d_conv)
+            new_conv_cache = x_conv[:, :, 1:]  # 更新缓存
+            x_conv = ssm.conv1d(x_conv)
+            x_conv = x_conv.transpose(1, 2)
+            x_conv = F.silu(x_conv)
+
+            dt = F.softplus(ssm.dt_proj(x_conv))
+            B_mat = ssm.B_proj(x_conv)
+            C_mat = ssm.C_proj(x_conv)
+            A = -torch.exp(ssm.log_A)
+
+            # 单步SSM更新
+            dt_t = dt[:, 0, :].unsqueeze(-1)
+            A_bar = torch.exp(dt_t * A.unsqueeze(0))
+            B_t = B_mat[:, 0, :].unsqueeze(1)
+            B_bar = dt_t * B_t
+            x_t = x_conv[:, 0, :].unsqueeze(-1)
+            h = A_bar * h + B_bar * x_t
+
+            C_t = C_mat[:, 0, :].unsqueeze(1)
+            y_t = (h * C_t).sum(dim=-1, keepdim=True).transpose(1, 2)
+
+            y_t = y_t + ssm.D.unsqueeze(0).unsqueeze(0) * x_conv
+            y_t = y_t * F.silu(z)
+            y_t = ssm.out_proj(y_t) + residual
+
+            new_states.append((h, new_conv_cache))
+            x = y_t
+
+        x = self.final_norm(x)
+        return x, new_states

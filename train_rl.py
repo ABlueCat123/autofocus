@@ -163,6 +163,7 @@ def main(args):
         total_reward = 0
         steps = 0
 
+        update_info = {'loss': 0.0, 'q_mean': 0.0}
         done = False
         while not done:
             # 选择动作
@@ -182,16 +183,28 @@ def main(args):
 
             obs = next_obs
 
-        # Episode结束
+        # Episode结束，将完整episode存入replay buffer
         agent.end_episode()
         final_error = info['error']
 
-        # DQN更新（每步更新一次）
-        update_info = agent.update()
+        # DQN更新：每个episode内按步数多次更新，确保训练效率
+        num_updates = max(1, steps)
+        for _ in range(num_updates):
+            if agent.replay_buffer.is_ready(agent.batch_size):
+                info_step = agent.update()
+                update_info['loss'] = info_step['loss']
+                update_info['q_mean'] = info_step['q_mean']
 
         # 记录结果
         success = final_error < config['rl']['reward']['focus_threshold']
         scheduler.report_result(success)
+
+        # 自适应课程晋级：性能达标时提前进入下一阶段
+        if scheduler.should_promote():
+            scheduler.current_stage = min(scheduler.current_stage + 1,
+                                          len(scheduler.stages) - 1)
+            scheduler.recent_successes.clear()
+            print(f"  >> 自适应晋级到阶段: {scheduler.get_stage_name()}")
 
         episode_rewards.append(total_reward)
         episode_steps.append(steps)

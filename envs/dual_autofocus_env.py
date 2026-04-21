@@ -160,9 +160,20 @@ class DualAutoFocusEnv:
         return obs
 
     def _get_ssv_at_z(self, z: float) -> float:
-        """获取z位置的SSV值（从预计算曲线插值）"""
+        """获取z位置的SSV值（优先从预计算曲线，回退到在线计算）"""
         idx = np.argmin(np.abs(self.z_positions - z))
-        return float(self.ssv_curve[idx])
+        if self.ssv_curve is not None and idx < len(self.ssv_curve):
+            return float(self.ssv_curve[idx])
+        # 在线计算回退：从当前图像直接计算SSV（用于部署场景）
+        img = self.z_stack[idx:idx + 1].to(self.device)
+        if self.encoder is not None:
+            with torch.no_grad():
+                feat = self.encoder.extract_features(img).cpu().numpy().squeeze()
+            if self.uniformity_head is not None:
+                feat_tensor = torch.from_numpy(feat).unsqueeze(0).to(self.device)
+                uniformity = self.uniformity_head(feat_tensor).cpu().item()
+                return max(0.0, 1.0 - uniformity)
+        return 0.0
 
     def _feature_distance(self, obs: np.ndarray) -> float:
         """计算PI-CL特征到Z_flat焦面特征的距离"""
@@ -298,12 +309,21 @@ class DualAutoFocusEnv:
             delta_ssv = 0
         reward = self.rw2['w_ssv'] * delta_ssv
 
-        # r_direction: 鼓励向上移动（Z增大方向）
+        # r_direction: 根据当前位置相对Z_top的方向动态调整
         dz = self.actions_um[action]
-        if dz > 0:
-            reward += self.rw2['w_direction']
-        elif dz < 0:
-            reward -= self.rw2['w_direction'] * 0.5
+        dist_to_top = new_z - self.z_top_true
+        if dist_to_top < 0:
+            # 当前在Z_top下方，向上移动正确
+            if dz > 0:
+                reward += self.rw2['w_direction']
+            elif dz < 0:
+                reward -= self.rw2['w_direction'] * 0.5
+        else:
+            # 当前在Z_top上方或附近，向下微调或停止更合理
+            if dz < 0:
+                reward += self.rw2['w_direction'] * 0.5
+            elif dz > 0:
+                reward -= self.rw2['w_direction'] * 0.3
 
         # r_step: 对数递增惩罚（与Phase 1一致）
         step_penalty = self.rw2['w_step'] * np.log(self.current_step + 1) / np.log(self.max_steps + 1)

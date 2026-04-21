@@ -155,11 +155,9 @@ class OTFLoss(nn.Module):
         else:
             d_psf_hat = d_psf
 
-        # 归一化到相似尺度后计算MSE
-        feat_dist_norm = feat_dist / (feat_dist.detach().max() + 1e-8)
-        target_norm = (self.gamma * d_psf_hat) / (d_psf_hat.detach().abs().max() + 1e-8)
-
-        loss = nn.functional.mse_loss(feat_dist_norm, target_norm)
+        # 使用γ缩放系数对齐物理距离与特征距离的量级，避免batch-dependent归一化
+        target = self.gamma * d_psf_hat
+        loss = nn.functional.mse_loss(feat_dist, target.detach())
         return loss
 
 
@@ -186,6 +184,9 @@ class PhysicsLoss(nn.Module):
             total_loss, mono_loss, otf_loss
         """
         l_mono = self.mono_loss(features_anchor, features_near, features_far)
-        l_otf = self.otf_loss(features_anchor, features_far, z_anchor, z_far)
+        # OTF损失覆盖 anchor-far 和 anchor-near 两对
+        l_otf_far = self.otf_loss(features_anchor, features_far, z_anchor, z_far)
+        l_otf_near = self.otf_loss(features_anchor, features_near, z_anchor, z_near)
+        l_otf = (l_otf_far + l_otf_near) / 2.0
         total = l_mono + self.alpha2 * l_otf
         return total, l_mono, l_otf

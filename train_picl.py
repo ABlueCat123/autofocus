@@ -33,12 +33,14 @@ def cosine_scheduler(optimizer, base_lr, min_lr, epochs, warmup_epochs,
     return lr
 
 
-def train_one_epoch(encoder, criterion, train_loader, optimizer, device, epoch):
-    """训练一个epoch"""
+def train_one_epoch(encoder, criterion, train_loader, optimizer, device, epoch,
+                    grad_accum_steps=4):
+    """训练一个epoch（支持梯度累积以增大等效batch size）"""
     encoder.train()
     total_loss = 0
     loss_components = {'contrast': 0, 'mono': 0, 'otf': 0, 'order': 0}
     num_batches = 0
+    optimizer.zero_grad()
 
     for batch in train_loader:
         anchor = batch['anchor'].to(device)
@@ -62,18 +64,28 @@ def train_one_epoch(encoder, criterion, train_loader, optimizer, device, epoch):
             z_anchor, z_pos, z_neg,
             dz_pos, dz_neg
         )
+        # 梯度累积：损失除以累积步数
+        scaled_loss = loss / grad_accum_steps
 
-        # 反向传播
-        optimizer.zero_grad()
-        loss.backward()
-        # 梯度裁剪
-        torch.nn.utils.clip_grad_norm_(encoder.parameters(), max_norm=1.0)
-        optimizer.step()
+        # 反向传播（累积梯度）
+        scaled_loss.backward()
 
         total_loss += loss.item()
         for k in loss_components:
             loss_components[k] += loss_dict.get(k, 0)
         num_batches += 1
+
+        # 每grad_accum_steps步执行一次优化器更新
+        if num_batches % grad_accum_steps == 0:
+            torch.nn.utils.clip_grad_norm_(encoder.parameters(), max_norm=1.0)
+            optimizer.step()
+            optimizer.zero_grad()
+
+    # 处理尾部不足一个累积周期的梯度
+    if num_batches % grad_accum_steps != 0:
+        torch.nn.utils.clip_grad_norm_(encoder.parameters(), max_norm=1.0)
+        optimizer.step()
+        optimizer.zero_grad()
 
     avg_loss = total_loss / max(num_batches, 1)
     avg_components = {k: v / max(num_batches, 1) for k, v in loss_components.items()}
@@ -188,9 +200,11 @@ def main(args):
             picl_cfg['epochs'], picl_cfg['warmup_epochs'], epoch
         )
 
-        # 训练
+        # 训练（梯度累积，等效batch_size = batch_size × grad_accum_steps）
+        grad_accum_steps = picl_cfg.get('grad_accum_steps', 4)
         train_loss, train_components = train_one_epoch(
-            encoder, criterion, train_loader, optimizer, device, epoch
+            encoder, criterion, train_loader, optimizer, device, epoch,
+            grad_accum_steps=grad_accum_steps
         )
 
         # 验证
